@@ -32,8 +32,8 @@ create or replace function public.create_game_room()
 returns table(room_id uuid, room_code text)
 language plpgsql
 security definer
-set search_path = pg_catalog, public, private
-as $$
+set search_path = pg_catalog, public, private, extensions
+as $
 declare
   v_user uuid := auth.uid();
   v_room_id uuid;
