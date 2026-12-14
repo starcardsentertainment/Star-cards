@@ -45,6 +45,38 @@ export default function App(){
  const [room,setRoom]=useState(null);
  const [roomPlayers,setRoomPlayers]=useState([]);
  const [onlineStatus,setOnlineStatus]=useState('waiting');
+ const [onlineGame,setOnlineGame]=useState(null);
+ const [onlineCards,setOnlineCards]=useState([]);
+ const [onlineRoundResult,setOnlineRoundResult]=useState(null);
+ const [onlineRoundBusy,setOnlineRoundBusy]=useState(false);
+ const loadOnlineGame=async()=>{
+   if(!room?.id || !session?.user?.id) return;
+   const {data:gameData,error:gameError}=await supabase.from('games').select('id,status,current_turn,round_number,winner_id').eq('room_id',room.id).maybeSingle();
+   if(gameError)throw gameError;
+   if(!gameData)return;
+   const [{data:handData,error:handError},{data:roundData,error:roundError}]=await Promise.all([
+     supabase.from('player_hands').select('card_position,celebrity:celebrities(id,name,gender,industry,age,experience_years,total_movies,highest_movie_collection,total_collection)').eq('game_id',gameData.id).eq('player_id',session.user.id).order('card_position'),
+     supabase.from('game_rounds').select('round_number,selected_stat,player_one,player_two,player_one_value,player_two_value,winner_id').eq('game_id',gameData.id).order('round_number',{ascending:false}).limit(1).maybeSingle()
+   ]);
+   if(handError)throw handError;
+   if(roundError)throw roundError;
+   setOnlineGame(gameData);
+   setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;return {...c,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
+   setOnlineRoundResult(roundData||null);
+   setScreen('onlineGame');
+ };
+ const submitOnlineStat=async(key)=>{
+   if(!onlineGame || onlineRoundBusy)return;
+   setOnlineError('');setOnlineRoundBusy(true);
+   const dbStat=({age:'age',experience:'experience_years',movies:'total_movies',highestGrossing:'highest_movie_collection',totalCollection:'total_collection'})[key];
+   try{
+     const {data,error}=await supabase.rpc('play_game_round',{p_game_id:onlineGame.id,p_selected_stat:dbStat});
+     if(error)throw error;
+     setOnlineRoundResult(data);
+     await loadOnlineGame();
+   }catch(error){setOnlineError(error.message||'Could not play this round.');}
+   finally{setOnlineRoundBusy(false);}
+ };
  useEffect(()=>{
    if(!supabaseConfigured) return;
    supabase.auth.getSession().then(({data})=>setSession(data.session));
@@ -60,13 +92,16 @@ export default function App(){
        supabase.from('room_players').select('player_id,seat_number,is_ready').eq('room_id',room.id).order('seat_number')
      ]);
      if(!active) return;
-     if(roomData){setRoom(roomData);setOnlineStatus(roomData.status);}
+     if(roomData){setRoom(roomData);setOnlineStatus(roomData.status);if(roomData.status==='playing')await loadOnlineGame();}
      if(playersData)setRoomPlayers(playersData);
    };
    refresh();
    const channel=supabase.channel('star-cards-room-'+room.id)
      .on('postgres_changes',{event:'*',schema:'public',table:'room_players',filter:'room_id=eq.'+room.id},refresh)
      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+room.id},refresh)
+     .on('postgres_changes',{event:'*',schema:'public',table:'games'},refresh)
+     .on('postgres_changes',{event:'*',schema:'public',table:'player_hands'},refresh)
+     .on('postgres_changes',{event:'*',schema:'public',table:'game_rounds'},refresh)
      .subscribe();
    return ()=>{active=false;supabase.removeChannel(channel);};
  },[session,room?.id]);
@@ -133,7 +168,7 @@ export default function App(){
      const {error}=await supabase.rpc('start_game_room',{p_room_id:room.id});
      if(error)throw error;
      setOnlineStatus('playing');
-     setOnlineError('The game has started. Live private-hand gameplay is the next connection step.');
+     await loadOnlineGame();
    }catch(error){setOnlineError(error.message||'Could not start the game.');}
    finally{setOnlineBusy(false);}
  };
@@ -149,7 +184,18 @@ export default function App(){
  {screen==='auth'&&<main className="content online-panel"><button className="back" onClick={()=>setScreen('home')}><ArrowLeft size={17}/> Back</button><div className="eyebrow">ONLINE MULTIPLAYER</div><h2>{authMode==='signup'?'Create your player account':'Welcome back, player'}</h2><p>Sign in to create a room or join a friend.</p>{!supabaseConfigured?<div className="online-alert">Online setup is not connected yet. Add the Supabase environment settings to your site before signing in.</div>:<form className="online-form" onSubmit={signInOrRegister}>{authMode==='signup'&&<input value={username} onChange={e=>setUsername(e.target.value)} placeholder="Player name (optional)" maxLength="24"/>}<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email"/><input type="password" required minLength="6" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Password" autoComplete={authMode==='signup'?'new-password':'current-password'}/><button className="primary" disabled={onlineBusy}>{onlineBusy?'PLEASE WAIT':authMode==='signup'?'CREATE ACCOUNT':'SIGN IN'}</button></form>}<button className="text-btn" onClick={()=>{setAuthMode(authMode==='signup'?'signin':'signup');setOnlineError('');}}>{authMode==='signup'?'Already registered? Sign in':'New to Star Cards? Create an account'}</button>{onlineError&&<p className="online-alert">{onlineError}</p>}</main>}
  {screen==='online'&&<main className="content online-panel"><button className="back" onClick={()=>setScreen('home')}><ArrowLeft size={17}/> Home</button><div className="eyebrow">ONLINE MULTIPLAYER</div><h2>Ready to play?</h2><p>Signed in as {session?.user?.email}</p><button className="primary" disabled={onlineBusy} onClick={createOnlineRoom}>CREATE A ROOM</button><form className="online-form join-form" onSubmit={joinOnlineRoom}><label>JOIN WITH ROOM CODE</label><input value={roomCode} onChange={e=>setRoomCode(e.target.value.toUpperCase())} placeholder="ENTER 6-CHARACTER CODE" maxLength="6" required/><button className="secondary" disabled={onlineBusy||roomCode.trim().length!==6}>JOIN ROOM</button></form><button className="text-btn" onClick={()=>supabase.auth.signOut()}>Sign out</button>{onlineError&&<p className="online-alert">{onlineError}</p>}</main>}
  {screen==='lobby'&&<main className="content online-panel"><button className="back" onClick={()=>{setRoom(null);setScreen('online');}}><ArrowLeft size={17}/> Leave room</button><div className="eyebrow">PRIVATE GAME ROOM</div><h2>{onlineStatus==='playing'?'Game started':'Waiting for opponent'}</h2><div className="room-code-card"><span>SHARE THIS ROOM CODE</span><b>{room?.room_code}</b><button className="secondary" onClick={()=>navigator.clipboard?.writeText(room?.room_code||'')}>COPY CODE</button></div><div className="room-players">{[1,2].map(seat=>{const player=roomPlayers.find(p=>p.seat_number===seat);return <div key={seat}><Users/><span>PLAYER {seat}</span><b>{player?(player.player_id===session?.user?.id?'You':'Connected'):'Waiting...'}</b></div>;})}</div>{room?.host_id===session?.user?.id&&onlineStatus==='waiting'&&<button className="primary" disabled={onlineBusy||roomPlayers.length!==2} onClick={startOnlineGame}>{onlineBusy?'STARTING...':'START GAME'}</button>}{onlineStatus==='waiting'&&roomPlayers.length<2&&<p className="disclaimer">Share the code with one friend. The game can start when both players have joined.</p>}{onlineStatus==='playing'&&<p className="online-alert">Room and initial deal are ready. Private hand display and live round controls are being added next.</p>}{onlineError&&<p className="online-alert">{onlineError}</p>}</main>}
- {screen==='deck'&&<main className="content"><button className="back" onClick={()=>setScreen('home')}><ArrowLeft size={17}/> Back</button><div className="section-head"><div><div className="eyebrow">THE COLLECTION</div><h2>Deck browser</h2><p>Explore all 52 fictional stars.</p></div><span className="count">{filtered.length} CARDS</span></div><div className="search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search characters or industries"/></div><div className="filters">{industries.map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div><div className="deck-grid">{filtered.map(c=><div className="deck-item" key={c.id}><Card card={c}/></div>)}</div></main>}
+ {screen==='onlineGame'&&<main className="content online-panel online-game-panel">
+   <div className="game-head"><button className="back" onClick={()=>{setRoom(null);setScreen('home');}}><ArrowLeft size={17}/> Exit game</button><div className="round">ROUND <b>{onlineGame?.round_number||1}</b></div><span className="live-dot">LIVE</span></div>
+   {onlineGame?.status==='finished'?<div className="winner-panel"><Trophy size={42}/><div className="eyebrow">MATCH COMPLETE</div><h2>{onlineGame.winner_id===session?.user?.id?'You win!':'Your opponent wins!'}</h2><p>The full deck has been collected.</p><button className="primary" onClick={()=>{setRoom(null);setScreen('home');}}>HOME</button></div>:<>
+     <div className="online-score"><div><span>YOUR CARDS</span><b>{onlineCards.length}</b></div><div><span>TURN</span><b>{onlineGame?.current_turn===session?.user?.id?'YOUR TURN':'OPPONENT'}</b></div></div>
+     <div className="turn-banner">{onlineGame?.current_turn===session?.user?.id?'Your turn — choose a statistic.':'Waiting for your opponent to choose a statistic.'}</div>
+     {onlineRoundResult&&<div className="result-box online-result"><b>{onlineRoundResult.winner_id===session?.user?.id?'YOU WON THE LAST ROUND':'OPPONENT WON THE LAST ROUND'}</b><p>{stats.find(x=>x.key===({age:'age',experience:'experience_years',movies:'total_movies',highestGrossing:'highest_movie_collection',totalCollection:'total_collection'})[onlineRoundResult.selected_stat])?.label||onlineRoundResult.stat_label}: {onlineRoundResult.player_one_value} vs {onlineRoundResult.player_two_value}</p></div>}
+     {onlineCards.length>0?<div className="online-active-card"><label>YOUR ACTIVE CARD · {onlineCards.length} IN YOUR HAND</label><Card card={onlineCards[0]}/></div>:<p className="online-alert">Your hand is empty. Waiting for the match result…</p>}
+     <div className="choose"><h3>{onlineGame?.current_turn===session?.user?.id?'Choose a stat':'Opponent is choosing'}</h3><p>Higher value wins, except for Age where the lower value wins.</p><div className="stat-buttons">{stats.map(st=><button key={st.key} disabled={onlineGame?.current_turn!==session?.user?.id||onlineRoundBusy||!onlineCards.length} onClick={()=>submitOnlineStat(st.key)}><span>{st.label}</span><b>{onlineCards[0]?fmt(onlineCards[0][st.key])+st.suffix:'—'}</b></button>)}</div></div>
+     {onlineError&&<p className="online-alert">{onlineError}</p>}
+   </>}
+ </main>}
+  {screen==='deck'&&<main className="content"><button className="back" onClick={()=>setScreen('home')}><ArrowLeft size={17}/> Back</button><div className="section-head"><div><div className="eyebrow">THE COLLECTION</div><h2>Deck browser</h2><p>Explore all 52 fictional stars.</p></div><span className="count">{filtered.length} CARDS</span></div><div className="search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search characters or industries"/></div><div className="filters">{industries.map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div><div className="deck-grid">{filtered.map(c=><div className="deck-item" key={c.id}><Card card={c}/></div>)}</div></main>}
  {screen==='game'&&<main className="content game"><div className="game-head"><button className="back" onClick={reset}><ArrowLeft size={17}/> Exit</button><div className="round">ROUND <b>{round}</b></div><button className="reset" onClick={start}><RotateCcw size={16}/> Restart</button></div>
    {winner!==null?<div className="winner-panel"><Trophy size={44}/><div className="eyebrow">MATCH COMPLETE</div><h2>Player {winner+1} wins!</h2><p>All cards have been collected.</p><button className="primary" onClick={start}>PLAY AGAIN</button><button className="secondary" onClick={reset}>HOME</button></div>:<>
    <div className="scoreboard"><div className={turn===0?'current':''}><Users/><span>PLAYER 1</span><b>{hands[0].length}</b><small>cards</small></div><div className="vs">VS</div><div className={turn===1?'current':''}><Users/><span>PLAYER 2</span><b>{hands[1].length}</b><small>cards</small></div></div>
