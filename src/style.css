@@ -38,3 +38,22 @@
 @keyframes stat-flash{0%{filter:brightness(2.2)}100%{filter:brightness(1)}}
 @keyframes winner-card-glow{from{filter:drop-shadow(0 0 4px #55efad55)}to{filter:drop-shadow(0 0 13px #55efadbb)}}
 @media(prefers-reduced-motion:reduce){.round-reveal,.reveal-winner,.reveal-values .value-winner,.stat-revealed,.card-round-winner{animation:none!important}}
+
+/* Deck browser refresh: full-height collector cards, clear stats and portrait space. */
+.deck-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;align-items:stretch}
+.deck-item{max-width:340px}
+.deck-item .playing-card{height:100%;padding:13px;border:1px solid #c49a55;background:linear-gradient(155deg,#30233b 0%,#151628 58%,#101321 100%);box-shadow:0 12px 32px #0009, inset 0 0 0 1px #e5c17a22;border-radius:17px}
+.deck-item .card-top,.deck-item .card-footer{color:#e5c17a;font-size:9px;letter-spacing:1.3px}
+.deck-item .portrait{height:190px;margin:12px 0 10px;border:1px solid #d6ae6866;border-radius:12px;background:radial-gradient(ellipse at 50% 25%,#75518c 0%,#29213e 54%,#101321 100%)}
+.deck-item .portrait.f{background:radial-gradient(ellipse at 50% 25%,#98527d 0%,#39213e 54%,#101321 100%)}
+.deck-item .portrait-glow{font-size:76px;color:#e8c98c55}
+.deck-item .silhouette{transform:scale(1.35);transform-origin:bottom center}
+.deck-item .portrait small{font-size:7px;letter-spacing:1.4px}
+.deck-item .playing-card h3{font-size:25px;margin:9px 0 2px;color:#fff3d7}
+.deck-item .card-sub{font-size:10px;margin-bottom:10px}
+.deck-item .stats{grid-template-columns:1fr;gap:5px}
+.deck-item .stat{min-height:30px;flex-direction:row;align-items:center;justify-content:space-between;padding:7px 10px;border:1px solid #ffffff12;background:#ffffff08;border-radius:7px}
+.deck-item .stat span{font-size:9px;color:#c4b9d3}
+.deck-item .stat b{font-size:11px;color:#fff0cf;text-align:right}
+.deck-item .card-footer{margin-top:11px;padding-top:9px}
+@media(max-width:520px){.deck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.deck-item .playing-card{padding:8px}.deck-item .portrait{height:130px;margin:8px 0}.deck-item .playing-card h3{font-size:19px}.deck-item .stat{padding:6px 7px;min-height:28px}.deck-item .stat span{font-size:7px}.deck-item .stat b{font-size:9px}.deck-item .card-top{font-size:7px}.deck-item .card-footer{font-size:7px}}
