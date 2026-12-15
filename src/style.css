@@ -14,3 +14,6 @@
 .selectable-card .stat-choice:not(:disabled){border:1px solid #a98cff66;background:#332650}
 .selectable-card .stat-choice:not(:disabled)::after{content:'TAP';font-size:7px;letter-spacing:1px;color:#d9c7ff;align-self:flex-end}
 .selectable-card .stat-choice:not(:disabled):active{transform:scale(.97)}
+
+.portrait-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:1}
+.portrait.has-image .portrait-glow,.portrait.has-image .silhouette,.portrait.has-image small{display:none}
