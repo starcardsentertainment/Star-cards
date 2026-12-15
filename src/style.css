@@ -57,3 +57,6 @@
 .deck-item .stat b{font-size:11px;color:#fff0cf;text-align:right}
 .deck-item .card-footer{margin-top:11px;padding-top:9px}
 @media(max-width:520px){.deck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.deck-item .playing-card{padding:8px}.deck-item .portrait{height:130px;margin:8px 0}.deck-item .playing-card h3{font-size:19px}.deck-item .stat{padding:6px 7px;min-height:28px}.deck-item .stat span{font-size:7px}.deck-item .stat b{font-size:9px}.deck-item .card-top{font-size:7px}.deck-item .card-footer{font-size:7px}}
+
+/* Compact highest-grossing film title inside its stat row. */
+.stat .stat-film{font-size:9px;color:#e9d8ff;line-height:1.15;overflow-wrap:anywhere}.stat .stat-hint{font-size:6px;color:#9c94b1;line-height:1.1}.playing-card.small .stat .stat-film{font-size:7px}.playing-card.small .stat .stat-hint{font-size:5px}
