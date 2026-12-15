@@ -61,7 +61,7 @@ export default function App(){
    if(handError)throw handError;
    if(roundError)throw roundError;
    setOnlineGame(gameData);
-   setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;return {...c,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
+   setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;return {...c,portrait:allCards.find(card=>card.name===c.name)?.portrait,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
    setOnlineRoundResult(roundData||null);
    setScreen('onlineGame');
  };
