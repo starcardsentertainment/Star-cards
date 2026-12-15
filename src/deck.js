@@ -9,7 +9,8 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 1968,
     "totalCollection": 4200,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/SC01-aamir-khan-dangal.webp",
+    "portraitMovie": "Dangal"
   },
   {
     "id": "SC02",
@@ -21,7 +22,8 @@ export const deck = [
     "movies": 115,
     "highestGrossing": 367,
     "totalCollection": 6600,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/SC02-ajay-devgn-tanhaji.webp",
+    "portraitMovie": "Tanhaji"
   },
   {
     "id": "SC03",
@@ -33,7 +35,8 @@ export const deck = [
     "movies": 65,
     "highestGrossing": 250,
     "totalCollection": 1800,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/SC03-ajith-kumar-good-bad-ugly.webp",
+    "portraitMovie": "Good Bad Ugly"
   },
   {
     "id": "SC04",
@@ -45,7 +48,8 @@ export const deck = [
     "movies": 150,
     "highestGrossing": 304,
     "totalCollection": 9400,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/SC04-akshay-kumar-stree-2.webp",
+    "portraitMovie": "Stree 2"
   },
   {
     "id": "SC05",
