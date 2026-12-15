@@ -432,11 +432,11 @@ export const deck = [
     "age": 76,
     "experience": 51,
     "movies": 170,
-    "highestGrossing": 800,
+    "highestGrossing": 836,
     "totalCollection": 6500,
     "portrait": "/portraits/male-placeholder.svg",
     "cardCode": "5♣",
-    "highestMovie": "2.0"
+    "highestMovie": "Jailer 2"
   },
   {
     "id": "6♣",
