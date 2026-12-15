@@ -348,11 +348,11 @@ export const deck = [
     "age": 66,
     "experience": 48,
     "movies": 350,
-    "highestGrossing": 140,
+    "highestGrossing": 268.08,
     "totalCollection": 2200,
     "portrait": "/portraits/male-placeholder.svg",
     "cardCode": "Q♥",
-    "highestMovie": "Pulimurugan"
+    "highestMovie": "L2: Empuraan"
   },
   {
     "id": "K♥",
