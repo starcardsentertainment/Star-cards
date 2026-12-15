@@ -23,7 +23,7 @@ function Card({card,back=false,small=false,selectable=false,disabled=false,onSel
   return <div className={`playing-card ${small?'small':''} ${selectable?'selectable-card':''} ${winningCard?'card-round-winner':''}`}>
     <div className="card-top"><span>{card.industry}</span><span>{card.id}</span></div>
     <div className={`portrait ${card.gender==='Female'?'f':'m'}`}><img className="portrait-image" src={card.portrait} alt={`Illustrated portrait of ${card.name}`} loading="lazy" onLoad={e=>e.currentTarget.parentElement.classList.add('has-image')} onError={e=>{e.currentTarget.style.display='none';}}/><div className="portrait-glow">✦</div><div className="silhouette"><div className="head"/><div className="body"/></div><small>PORTRAIT ARTWORK COMING SOON</small></div>
-    <h3>{card.name}</h3><p className="card-sub">{card.gender} · Indian cinema star</p>
+    <h3>{card.name}</h3>
     <div className="stats">{stats.map(s=>selectable?<button type="button" className={`stat stat-choice ${highlightedStat===s.key?"stat-revealed":""}`} key={s.key} disabled={disabled||small} onClick={()=>onSelect?.(s.key)} aria-label={`Choose ${s.label}: ${fmt(card[s.key])}`}><span className={s.key==='highestGrossing'?'stat-film':''}>{s.key==='highestGrossing'?`Top grosser: ${card.highestMovie||'Title pending'}`:s.label}</span><b>{fmt(card[s.key])}{s.suffix}</b></button>:<div className={`stat ${highlightedStat===s.key?"stat-revealed":""}`} key={s.key}><span className={s.key==='highestGrossing'?'stat-film':''}>{s.key==='highestGrossing'?`Top grosser: ${card.highestMovie||'Title pending'}`:s.label}</span><b>{fmt(card[s.key])}{s.suffix}</b></div>)}</div>
     <div className="card-footer">STAR CARDS <span>✦</span></div>
   </div>;
