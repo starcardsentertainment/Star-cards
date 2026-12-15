@@ -7,7 +7,7 @@ const stats = [
   {key:'age', label:'Age', suffix:' yrs', lowerWins:true},
   {key:'experience', label:'Experience', suffix:' yrs'},
   {key:'movies', label:'Movies', suffix:''},
-  {key:'highestGrossing', label:'Highest grossing film', suffix:' Cr'},
+  {key:'highestGrossing', label:'Highest-grossing film', suffix:' Cr'},
   {key:'totalCollection', label:'Total collection', suffix:' Cr'}
 ];
 const fmt = (v) => Number(v).toLocaleString('en-IN');
@@ -18,7 +18,7 @@ function Card({card,back=false,small=false,selectable=false,disabled=false,onSel
     <div className="card-top"><span>{card.industry}</span><span>{card.id}</span></div>
     <div className={`portrait ${card.gender==='Female'?'f':'m'}`}><img className="portrait-image" src={card.portrait} alt={`Illustrated portrait of ${card.name}`} loading="lazy" onLoad={e=>e.currentTarget.parentElement.classList.add('has-image')} onError={e=>{e.currentTarget.style.display='none';}}/><div className="portrait-glow">✦</div><div className="silhouette"><div className="head"/><div className="body"/></div><small>PORTRAIT ARTWORK COMING SOON</small></div>
     <h3>{card.name}</h3><p className="card-sub">{card.gender} · Indian cinema star</p>
-    <div className="stats">{stats.map(s=>selectable?<button type="button" className={`stat stat-choice ${highlightedStat===s.key?"stat-revealed":""}`} key={s.key} disabled={disabled||small} onClick={()=>onSelect?.(s.key)} aria-label={`Choose ${s.label}: ${fmt(card[s.key])}`}><span>{s.label}</span><b>{fmt(card[s.key])}{s.suffix}</b></button>:<div className={`stat ${highlightedStat===s.key?"stat-revealed":""}`} key={s.key}><span>{s.label}</span><b>{fmt(card[s.key])}{s.suffix}</b></div>)}</div>
+    <div className="stats">{stats.map(s=>selectable?<button type="button" className={`stat stat-choice ${highlightedStat===s.key?"stat-revealed":""}`} key={s.key} disabled={disabled||small} onClick={()=>onSelect?.(s.key)} aria-label={`Choose ${s.label}: ${fmt(card[s.key])}`}><span className={s.key==='highestGrossing'?'stat-film':''}>{s.key==='highestGrossing'?(card.highestMovie||'Film title pending'):s.label}</span>{s.key==='highestGrossing'&&<small className="stat-hint">Highest-grossing film</small>}<b>{fmt(card[s.key])}{s.suffix}</b></button>:<div className={`stat ${highlightedStat===s.key?"stat-revealed":""}`} key={s.key}><span className={s.key==='highestGrossing'?'stat-film':''}>{s.key==='highestGrossing'?(card.highestMovie||'Film title pending'):s.label}</span>{s.key==='highestGrossing'&&<small className="stat-hint">Highest-grossing film</small>}<b>{fmt(card[s.key])}{s.suffix}</b></div>)}</div>
     <div className="card-footer">STAR CARDS <span>✦</span></div>
   </div>;
 }
@@ -55,13 +55,13 @@ export default function App(){
    if(gameError)throw gameError;
    if(!gameData)return;
    const [{data:handData,error:handError},{data:roundData,error:roundError}]=await Promise.all([
-     supabase.from('player_hands').select('card_position,celebrity:celebrities(id,name,gender,industry,age,experience_years,total_movies,highest_movie_collection,total_collection)').eq('game_id',gameData.id).eq('player_id',session.user.id).order('card_position'),
+     supabase.from('player_hands').select('card_position,celebrity:celebrities(id,name,gender,industry,age,experience_years,total_movies,highest_movie,highest_movie_collection,total_collection)').eq('game_id',gameData.id).eq('player_id',session.user.id).order('card_position'),
      supabase.from('game_rounds').select('round_number,selected_stat,player_one,player_two,player_one_value,player_two_value,winner_id').eq('game_id',gameData.id).order('round_number',{ascending:false}).limit(1).maybeSingle()
    ]);
    if(handError)throw handError;
    if(roundError)throw roundError;
    setOnlineGame(gameData);
-   setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;return {...c,portrait:allCards.find(card=>card.name===c.name)?.portrait,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
+   setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;const localCard=allCards.find(card=>card.name===c.name);return {...c,id:localCard?.id||c.id,cardCode:localCard?.cardCode,highestMovie:c.highest_movie,portrait:localCard?.portrait,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
    setOnlineRoundResult(roundData||null);
    setScreen('onlineGame');
  };
