@@ -245,15 +245,16 @@ export const deck = [
   },
   {
     "id": "SC21",
-    "name": "Katrina Kaif",
+    "name": "Keerthy Suresh",
     "gender": "Female",
-    "industry": "Bollywood",
-    "age": 43,
-    "experience": 23,
-    "movies": 40,
-    "highestGrossing": 565,
-    "totalCollection": 5400,
-    "portrait": "/portraits/female-placeholder.svg"
+    "industry": "Tamil",
+    "age": 34,
+    "experience": 13,
+    "movies": 26,
+    "highestGrossing": 252,
+    "totalCollection": 1287,
+    "portrait": "/portraits/female-placeholder.svg",
+    "portraitMovie": "Sarkar"
   },
   {
     "id": "SC22",
