@@ -290,7 +290,7 @@ export const deck = [
     "industry": "Tamil",
     "age": 34,
     "experience": 13,
-    "movies": 26,
+    "movies": 53,
     "highestGrossing": 252,
     "totalCollection": 1287,
     "portrait": "/portraits/female-placeholder.svg",
