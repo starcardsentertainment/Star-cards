@@ -1,6 +1,6 @@
 export const deck = [
   {
-    "id": "SC01",
+    "id": "A♦",
     "name": "Aamir Khan",
     "gender": "Male",
     "industry": "Bollywood",
@@ -10,10 +10,12 @@ export const deck = [
     "highestGrossing": 1968,
     "totalCollection": 4200,
     "portrait": "/portraits/SC01-aamir-khan-dangal.webp",
-    "portraitMovie": "Dangal"
+    "portraitMovie": "Dangal",
+    "cardCode": "A♦",
+    "highestMovie": "Dangal"
   },
   {
-    "id": "SC02",
+    "id": "2♦",
     "name": "Ajay Devgn",
     "gender": "Male",
     "industry": "Bollywood",
@@ -23,10 +25,12 @@ export const deck = [
     "highestGrossing": 367,
     "totalCollection": 6600,
     "portrait": "/portraits/SC02-ajay-devgn-tanhaji.webp",
-    "portraitMovie": "Tanhaji"
+    "portraitMovie": "Tanhaji",
+    "cardCode": "2♦",
+    "highestMovie": "Tanhaji"
   },
   {
-    "id": "SC03",
+    "id": "3♦",
     "name": "Ajith Kumar",
     "gender": "Male",
     "industry": "Tamil",
@@ -36,10 +40,12 @@ export const deck = [
     "highestGrossing": 250,
     "totalCollection": 1800,
     "portrait": "/portraits/SC03-ajith-kumar-good-bad-ugly.webp",
-    "portraitMovie": "Good Bad Ugly"
+    "portraitMovie": "Good Bad Ugly",
+    "cardCode": "3♦",
+    "highestMovie": "Thunivu"
   },
   {
-    "id": "SC04",
+    "id": "4♦",
     "name": "Akshay Kumar",
     "gender": "Male",
     "industry": "Bollywood",
@@ -49,10 +55,12 @@ export const deck = [
     "highestGrossing": 304,
     "totalCollection": 9400,
     "portrait": "/portraits/SC04-akshay-kumar-stree-2.webp",
-    "portraitMovie": "Stree 2"
+    "portraitMovie": "Stree 2",
+    "cardCode": "4♦",
+    "highestMovie": "Good Newwz"
   },
   {
-    "id": "SC05",
+    "id": "5♦",
     "name": "Alia Bhatt",
     "gender": "Female",
     "industry": "Bollywood",
@@ -61,10 +69,12 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 419,
     "totalCollection": 2100,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "5♦",
+    "highestMovie": "Brahmastra: Part One – Shiva"
   },
   {
-    "id": "SC06",
+    "id": "6♦",
     "name": "Allu Arjun",
     "gender": "Male",
     "industry": "Telugu",
@@ -73,10 +83,12 @@ export const deck = [
     "movies": 30,
     "highestGrossing": 1650,
     "totalCollection": 3500,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "6♦",
+    "highestMovie": "Pushpa 2: The Rule"
   },
   {
-    "id": "SC07",
+    "id": "7♦",
     "name": "Ankush Chaudhari",
     "gender": "Male",
     "industry": "Marathi",
@@ -85,10 +97,12 @@ export const deck = [
     "movies": 55,
     "highestGrossing": 30,
     "totalCollection": 250,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "7♦",
+    "highestMovie": "Dagdi Chawl"
   },
   {
-    "id": "SC08",
+    "id": "8♦",
     "name": "Chiranjeevi",
     "gender": "Male",
     "industry": "Telugu",
@@ -97,10 +111,12 @@ export const deck = [
     "movies": 155,
     "highestGrossing": 240,
     "totalCollection": 2500,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "8♦",
+    "highestMovie": "Sye Raa Narasimha Reddy"
   },
   {
-    "id": "SC09",
+    "id": "9♦",
     "name": "Deepika Padukone",
     "gender": "Female",
     "industry": "Bollywood",
@@ -109,10 +125,12 @@ export const deck = [
     "movies": 35,
     "highestGrossing": 1050,
     "totalCollection": 3200,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "9♦",
+    "highestMovie": "Pathaan"
   },
   {
-    "id": "SC10",
+    "id": "10♦",
     "name": "Dev",
     "gender": "Male",
     "industry": "Bengali",
@@ -121,10 +139,12 @@ export const deck = [
     "movies": 40,
     "highestGrossing": 50,
     "totalCollection": 350,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "10♦",
+    "highestMovie": "Amazon Obhijaan"
   },
   {
-    "id": "SC11",
+    "id": "J♦",
     "name": "Dhanush",
     "gender": "Male",
     "industry": "Tamil",
@@ -133,10 +153,12 @@ export const deck = [
     "movies": 55,
     "highestGrossing": 118,
     "totalCollection": 1300,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "J♦",
+    "highestMovie": "Vaathi"
   },
   {
-    "id": "SC12",
+    "id": "Q♦",
     "name": "Diljit Dosanjh",
     "gender": "Male",
     "industry": "Punjabi",
@@ -145,10 +167,12 @@ export const deck = [
     "movies": 35,
     "highestGrossing": 318,
     "totalCollection": 900,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "Q♦",
+    "highestMovie": "Good Newwz"
   },
   {
-    "id": "SC13",
+    "id": "K♦",
     "name": "Dulquer Salmaan",
     "gender": "Male",
     "industry": "Malayalam",
@@ -157,10 +181,12 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 110,
     "totalCollection": 650,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "K♦",
+    "highestMovie": "Lucky Baskhar"
   },
   {
-    "id": "SC14",
+    "id": "A♥",
     "name": "Fahadh Faasil",
     "gender": "Male",
     "industry": "Malayalam",
@@ -169,10 +195,12 @@ export const deck = [
     "movies": 55,
     "highestGrossing": 156,
     "totalCollection": 650,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "A♥",
+    "highestMovie": "Aavesham"
   },
   {
-    "id": "SC15",
+    "id": "2♥",
     "name": "Gippy Grewal",
     "gender": "Male",
     "industry": "Punjabi",
@@ -181,10 +209,12 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 100,
     "totalCollection": 400,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "2♥",
+    "highestMovie": "Carry on Jatta 3"
   },
   {
-    "id": "SC16",
+    "id": "3♥",
     "name": "Hrithik Roshan",
     "gender": "Male",
     "industry": "Bollywood",
@@ -193,10 +223,12 @@ export const deck = [
     "movies": 30,
     "highestGrossing": 475,
     "totalCollection": 3600,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "3♥",
+    "highestMovie": "War"
   },
   {
-    "id": "SC17",
+    "id": "4♥",
     "name": "Jisshu Sengupta",
     "gender": "Male",
     "industry": "Bengali",
@@ -205,10 +237,12 @@ export const deck = [
     "movies": 100,
     "highestGrossing": 58,
     "totalCollection": 450,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "4♥",
+    "highestMovie": "Mardaani"
   },
   {
-    "id": "SC18",
+    "id": "5♥",
     "name": "Jr NTR",
     "gender": "Male",
     "industry": "Telugu",
@@ -217,10 +251,12 @@ export const deck = [
     "movies": 35,
     "highestGrossing": 1300,
     "totalCollection": 2400,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "5♥",
+    "highestMovie": "RRR"
   },
   {
-    "id": "SC19",
+    "id": "6♥",
     "name": "Kamal Haasan",
     "gender": "Male",
     "industry": "Tamil",
@@ -229,10 +265,12 @@ export const deck = [
     "movies": 230,
     "highestGrossing": 435,
     "totalCollection": 2600,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "6♥",
+    "highestMovie": "Vikram"
   },
   {
-    "id": "SC20",
+    "id": "7♥",
     "name": "Kareena Kapoor Khan",
     "gender": "Female",
     "industry": "Bollywood",
@@ -241,10 +279,12 @@ export const deck = [
     "movies": 65,
     "highestGrossing": 401,
     "totalCollection": 2800,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "7♥",
+    "highestMovie": "3 Idiots"
   },
   {
-    "id": "SC21",
+    "id": "8♥",
     "name": "Keerthy Suresh",
     "gender": "Female",
     "industry": "Tamil",
@@ -254,10 +294,12 @@ export const deck = [
     "highestGrossing": 252,
     "totalCollection": 1287,
     "portrait": "/portraits/female-placeholder.svg",
-    "portraitMovie": "Sarkar"
+    "portraitMovie": "Sarkar",
+    "cardCode": "8♥",
+    "highestMovie": "Sarkar (2018)"
   },
   {
-    "id": "SC22",
+    "id": "9♥",
     "name": "Mahesh Babu",
     "gender": "Male",
     "industry": "Telugu",
@@ -266,10 +308,12 @@ export const deck = [
     "movies": 30,
     "highestGrossing": 175,
     "totalCollection": 1800,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "9♥",
+    "highestMovie": "Maharshi"
   },
   {
-    "id": "SC23",
+    "id": "10♥",
     "name": "Mammootty",
     "gender": "Male",
     "industry": "Malayalam",
@@ -278,10 +322,12 @@ export const deck = [
     "movies": 420,
     "highestGrossing": 100,
     "totalCollection": 1800,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "10♥",
+    "highestMovie": "Madhura Raja"
   },
   {
-    "id": "SC24",
+    "id": "J♥",
     "name": "Manju Warrier",
     "gender": "Female",
     "industry": "Malayalam",
@@ -290,10 +336,12 @@ export const deck = [
     "movies": 55,
     "highestGrossing": 175,
     "totalCollection": 500,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "J♥",
+    "highestMovie": "Lucifer"
   },
   {
-    "id": "SC25",
+    "id": "Q♥",
     "name": "Mohanlal",
     "gender": "Male",
     "industry": "Malayalam",
@@ -302,10 +350,12 @@ export const deck = [
     "movies": 350,
     "highestGrossing": 140,
     "totalCollection": 2200,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "Q♥",
+    "highestMovie": "Pulimurugan"
   },
   {
-    "id": "SC26",
+    "id": "K♥",
     "name": "Nayanthara",
     "gender": "Female",
     "industry": "Tamil",
@@ -314,10 +364,12 @@ export const deck = [
     "movies": 80,
     "highestGrossing": 1148,
     "totalCollection": 2200,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "K♥",
+    "highestMovie": "Jawan"
   },
   {
-    "id": "SC27",
+    "id": "A♣",
     "name": "Parvathy Thiruvothu",
     "gender": "Female",
     "industry": "Malayalam",
@@ -326,10 +378,12 @@ export const deck = [
     "movies": 35,
     "highestGrossing": 30,
     "totalCollection": 180,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "A♣",
+    "highestMovie": "Take Off"
   },
   {
-    "id": "SC28",
+    "id": "2♣",
     "name": "Prabhas",
     "gender": "Male",
     "industry": "Telugu",
@@ -338,10 +392,12 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 1811,
     "totalCollection": 5000,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "2♣",
+    "highestMovie": "Baahubali 2: The Conclusion"
   },
   {
-    "id": "SC29",
+    "id": "3♣",
     "name": "Prithviraj Sukumaran",
     "gender": "Male",
     "industry": "Malayalam",
@@ -350,10 +406,12 @@ export const deck = [
     "movies": 110,
     "highestGrossing": 250,
     "totalCollection": 1000,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "3♣",
+    "highestMovie": "Empuraan"
   },
   {
-    "id": "SC30",
+    "id": "4♣",
     "name": "Prosenjit Chatterjee",
     "gender": "Male",
     "industry": "Bengali",
@@ -362,10 +420,12 @@ export const deck = [
     "movies": 300,
     "highestGrossing": 20,
     "totalCollection": 450,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "4♣",
+    "highestMovie": "Jaatishwar"
   },
   {
-    "id": "SC31",
+    "id": "5♣",
     "name": "Rajinikanth",
     "gender": "Male",
     "industry": "Tamil",
@@ -374,10 +434,12 @@ export const deck = [
     "movies": 170,
     "highestGrossing": 800,
     "totalCollection": 6500,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "5♣",
+    "highestMovie": "2.0"
   },
   {
-    "id": "SC32",
+    "id": "6♣",
     "name": "Rakshit Shetty",
     "gender": "Male",
     "industry": "Kannada",
@@ -386,10 +448,12 @@ export const deck = [
     "movies": 20,
     "highestGrossing": 105,
     "totalCollection": 350,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "6♣",
+    "highestMovie": "777 Charlie"
   },
   {
-    "id": "SC33",
+    "id": "7♣",
     "name": "Ram Charan",
     "gender": "Male",
     "industry": "Telugu",
@@ -398,10 +462,12 @@ export const deck = [
     "movies": 20,
     "highestGrossing": 1300,
     "totalCollection": 2200,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "7♣",
+    "highestMovie": "RRR"
   },
   {
-    "id": "SC34",
+    "id": "8♣",
     "name": "Ranbir Kapoor",
     "gender": "Male",
     "industry": "Bollywood",
@@ -410,10 +476,12 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 918,
     "totalCollection": 5800,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "8♣",
+    "highestMovie": "Animal"
   },
   {
-    "id": "SC35",
+    "id": "9♣",
     "name": "Ranveer Singh",
     "gender": "Male",
     "industry": "Bollywood",
@@ -422,10 +490,12 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 572,
     "totalCollection": 6100,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "9♣",
+    "highestMovie": "Padmaavat"
   },
   {
-    "id": "SC36",
+    "id": "10♣",
     "name": "Rashmika Mandanna",
     "gender": "Female",
     "industry": "Telugu",
@@ -434,10 +504,12 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 1650,
     "totalCollection": 1200,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "10♣",
+    "highestMovie": "Pushpa 2: The Rule"
   },
   {
-    "id": "SC37",
+    "id": "J♣",
     "name": "Rishab Shetty",
     "gender": "Male",
     "industry": "Kannada",
@@ -446,10 +518,12 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 400,
     "totalCollection": 550,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "J♣",
+    "highestMovie": "Kantara"
   },
   {
-    "id": "SC38",
+    "id": "Q♣",
     "name": "Rituparna Sengupta",
     "gender": "Female",
     "industry": "Bengali",
@@ -458,10 +532,12 @@ export const deck = [
     "movies": 150,
     "highestGrossing": 25,
     "totalCollection": 300,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "Q♣",
+    "highestMovie": "Parineeta"
   },
   {
-    "id": "SC39",
+    "id": "K♣",
     "name": "Sai Tamhankar",
     "gender": "Female",
     "industry": "Marathi",
@@ -470,10 +546,12 @@ export const deck = [
     "movies": 50,
     "highestGrossing": 25,
     "totalCollection": 220,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "K♣",
+    "highestMovie": "Duniyadari"
   },
   {
-    "id": "SC40",
+    "id": "A♠",
     "name": "Salman Khan",
     "gender": "Male",
     "industry": "Bollywood",
@@ -482,10 +560,12 @@ export const deck = [
     "movies": 85,
     "highestGrossing": 918,
     "totalCollection": 7500,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "A♠",
+    "highestMovie": "Bajrangi Bhaijaan"
   },
   {
-    "id": "SC41",
+    "id": "2♠",
     "name": "Samantha Ruth Prabhu",
     "gender": "Female",
     "industry": "Telugu",
@@ -494,10 +574,12 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 0,
     "totalCollection": 1000,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "2♠",
+    "highestMovie": "The Family Man 2"
   },
   {
-    "id": "SC42",
+    "id": "3♠",
     "name": "Shah Rukh Khan",
     "gender": "Male",
     "industry": "Bollywood",
@@ -506,10 +588,12 @@ export const deck = [
     "movies": 95,
     "highestGrossing": 1148,
     "totalCollection": 7700,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "3♠",
+    "highestMovie": "Jawan"
   },
   {
-    "id": "SC43",
+    "id": "4♠",
     "name": "Shiva Rajkumar",
     "gender": "Male",
     "industry": "Kannada",
@@ -518,10 +602,12 @@ export const deck = [
     "movies": 125,
     "highestGrossing": 600,
     "totalCollection": 900,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "4♠",
+    "highestMovie": "Jailer"
   },
   {
-    "id": "SC44",
+    "id": "5♠",
     "name": "Sonam Bajwa",
     "gender": "Female",
     "industry": "Punjabi",
@@ -530,10 +616,12 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 100,
     "totalCollection": 350,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "5♠",
+    "highestMovie": "Carry on Jatta 3"
   },
   {
-    "id": "SC45",
+    "id": "6♠",
     "name": "Subodh Bhave",
     "gender": "Male",
     "industry": "Marathi",
@@ -542,10 +630,12 @@ export const deck = [
     "movies": 60,
     "highestGrossing": 35,
     "totalCollection": 250,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "6♠",
+    "highestMovie": "Katyar Kaljat Ghusali"
   },
   {
-    "id": "SC46",
+    "id": "7♠",
     "name": "Sudeep",
     "gender": "Male",
     "industry": "Kannada",
@@ -554,10 +644,12 @@ export const deck = [
     "movies": 60,
     "highestGrossing": 160,
     "totalCollection": 700,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "7♠",
+    "highestMovie": "Vikrant Rona"
   },
   {
-    "id": "SC47",
+    "id": "8♠",
     "name": "Suriya",
     "gender": "Male",
     "industry": "Tamil",
@@ -566,10 +658,12 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 175,
     "totalCollection": 1500,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "8♠",
+    "highestMovie": "Etharkkum Thunindhavan"
   },
   {
-    "id": "SC48",
+    "id": "9♠",
     "name": "Swapnil Joshi",
     "gender": "Male",
     "industry": "Marathi",
@@ -578,10 +672,12 @@ export const deck = [
     "movies": 50,
     "highestGrossing": 25,
     "totalCollection": 250,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "9♠",
+    "highestMovie": "Mumbai-Pune-Mumbai 2"
   },
   {
-    "id": "SC49",
+    "id": "10♠",
     "name": "Tovino Thomas",
     "gender": "Male",
     "industry": "Malayalam",
@@ -590,10 +686,12 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 180,
     "totalCollection": 650,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "10♠",
+    "highestMovie": "2018"
   },
   {
-    "id": "SC50",
+    "id": "J♠",
     "name": "Trisha Krishnan",
     "gender": "Female",
     "industry": "Tamil",
@@ -602,10 +700,12 @@ export const deck = [
     "movies": 65,
     "highestGrossing": 345,
     "totalCollection": 1400,
-    "portrait": "/portraits/female-placeholder.svg"
+    "portrait": "/portraits/female-placeholder.svg",
+    "cardCode": "J♠",
+    "highestMovie": "Ponniyin Selvan: II"
   },
   {
-    "id": "SC51",
+    "id": "Q♠",
     "name": "Vijay",
     "gender": "Male",
     "industry": "Tamil",
@@ -614,10 +714,12 @@ export const deck = [
     "movies": 70,
     "highestGrossing": 620,
     "totalCollection": 3500,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "Q♠",
+    "highestMovie": "Leo"
   },
   {
-    "id": "SC52",
+    "id": "K♠",
     "name": "Yash",
     "gender": "Male",
     "industry": "Kannada",
@@ -626,6 +728,8 @@ export const deck = [
     "movies": 20,
     "highestGrossing": 1250,
     "totalCollection": 1600,
-    "portrait": "/portraits/male-placeholder.svg"
+    "portrait": "/portraits/male-placeholder.svg",
+    "cardCode": "K♠",
+    "highestMovie": "KGF: Chapter 2"
   }
 ];
