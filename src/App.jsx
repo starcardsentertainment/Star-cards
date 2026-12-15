@@ -11,6 +11,12 @@ const stats = [
   {key:'totalCollection', label:'Total collection', suffix:' Cr'}
 ];
 const fmt = (v) => Number(v).toLocaleString('en-IN');
+function playGameSound(type){
+ try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A(),n=c.currentTime;
+ const notes=type==='select'?[660,880]:type==='win'?[523,659,784,1047]:[440,349,262];
+ notes.forEach((hz,i)=>{const t=n+i*(type==='select'?.075:.13),o=c.createOscillator(),g=c.createGain();o.type=type==='select'?'triangle':'sine';o.frequency.setValueAtTime(hz,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(type==='select'?.075:.045,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+(type==='select'?.13:.32));o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+(type==='select'?.14:.34));});
+ setTimeout(()=>c.close(),1500);}catch(e){}
+}
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function Card({card,back=false,small=false,selectable=false,disabled=false,onSelect,highlightedStat=null,winningCard=false}) {
   if(back) return <div className={`playing-card card-back ${small?'small':''}`}><div className="back-stars">✦ ✧ ✦</div><b>STAR<br/>CARDS</b><span>INDIAN CINEMA DECK</span></div>;
@@ -34,6 +40,7 @@ export default function App(){
  const [filter,setFilter]=useState('All');
  const [search,setSearch]=useState('');
  const [showRules,setShowRules]=useState(false);
+ const [soundEnabled,setSoundEnabled]=useState(true);
  const [session,setSession]=useState(null);
  const [authMode,setAuthMode]=useState('signin');
  const [email,setEmail]=useState('');
@@ -70,9 +77,11 @@ export default function App(){
    setOnlineError('');setOnlineRoundBusy(true);
    const dbStat=({age:'age',experience:'experience_years',movies:'total_movies',highestGrossing:'highest_movie_collection',totalCollection:'total_collection'})[key];
    try{
+     if(soundEnabled)playGameSound('select');
      const {data,error}=await supabase.rpc('play_game_round',{p_game_id:onlineGame.id,p_selected_stat:dbStat});
      if(error)throw error;
      setOnlineRoundResult(data);
+     if(soundEnabled)playGameSound(data?.winner_id===session?.user?.id?'win':data?.winner_id?'lose':'select');
      await loadOnlineGame();
    }catch(error){setOnlineError(error.message||'Could not play this round.');}
    finally{setOnlineRoundBusy(false);}
@@ -126,6 +135,7 @@ export default function App(){
  const start=()=>{const s=shuffle(allCards);setHands([s.slice(0,26),s.slice(26)]);setTurn(0);setRound(1);setChosen(null);setWinner(null);setHistory([]);setMessage('Player 1 chooses a stat.');setScreen('game');};
  const play=(key)=>{
    if(chosen || !hands[0].length || !hands[1].length) return;
+   if(soundEnabled)playGameSound('select');
    const a=hands[0][0],b=hands[1][0],stat=stats.find(s=>s.key===key);
    const p1=stat.lowerWins ? a[key]<b[key] : a[key]>b[key];
    const tie=a[key]===b[key];
@@ -137,6 +147,7 @@ export default function App(){
    setHands(next);
    setHistory(h=>[{round,stat:stat.label,winner:tie?'Tie':`Player ${won+1}`,a:a.name,b:b.name},...h].slice(0,8));
    setMessage(tie?`Tie! Player ${turn+1} keeps the cards.`:`Player ${won+1} wins the round!`);
+   if(soundEnabled)playGameSound(tie?'select':won===turn?'win':'lose');
    if(next[0].length===0 || next[1].length===0) setWinner(next[0].length===0?1:0);
  };
  const nextRound=()=>{setChosen(null);setTurn(w=>chosen?.tie?w:chosen?.winner??0);setRound(r=>r+1);setMessage(`Player ${(chosen?.tie?turn:chosen?.winner??0)+1} chooses a stat.`);};
@@ -190,7 +201,7 @@ export default function App(){
    finally{setOnlineBusy(false);}
  };
  const filtered=allCards.filter(c=>(filter==='All'||c.industry===filter)&&(`${c.name} ${c.industry}`.toLowerCase().includes(search.toLowerCase())));
- return <div className="app"><header><div className="brand-mark">✦</div><div><div className="brand">STAR CARDS</div><div className="tagline">THE INDIAN CINEMA TRUMP GAME</div></div><button className="icon-btn" onClick={()=>setShowRules(v=>!v)} aria-label="How to play"><Info/></button></header>
+ return <div className="app"><header><div className="brand-mark">✦</div><div><div className="brand">STAR CARDS</div><div className="tagline">THE INDIAN CINEMA TRUMP GAME</div></div><button className="icon-btn" onClick={()=>setSoundEnabled(v=>!v)} aria-label={soundEnabled?'Mute sounds':'Enable sounds'} title={soundEnabled?'Mute sounds':'Enable sounds'}>{soundEnabled?'🔊':'🔇'}</button><button className="icon-btn" onClick={()=>setShowRules(v=>!v)} aria-label="How to play"><Info/></button></header>
  {screen==='home'&&<main className="hero">
    <div className="eyebrow"><Sparkles size={15}/> 52 INDIAN CINEMA STARS</div><h1>Choose your star.<br/><em>Own the round.</em></h1><p className="intro">A classic trump-card battle inspired by the energy of Indian cinema. Pick a statistic, beat your opponent and collect the deck.</p>
    <div className="hero-cards"><div className="float-card one"><Card card={allCards[5]} small/></div><div className="float-card two"><Card card={allCards[21]} small/></div><div className="hero-orbit">✦</div></div>
