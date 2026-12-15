@@ -60,3 +60,10 @@
 
 /* Compact highest-grossing film title inside its stat row. */
 .stat .stat-film{font-size:9px;color:#e9d8ff;line-height:1.15;overflow-wrap:anywhere}.stat .stat-hint{font-size:6px;color:#9c94b1;line-height:1.1}.playing-card.small .stat .stat-film{font-size:7px}.playing-card.small .stat .stat-hint{font-size:5px}
+
+
+/* Celebrity names: centered, bold and subtly animated. */
+.playing-card .card-name{display:block;width:100%;text-align:center;font-weight:800;letter-spacing:.35px;color:#fff3d7;text-shadow:0 0 8px #b58aff66,0 0 18px #8d5cff44;animation:star-name-glow 2.8s ease-in-out infinite alternate}
+.playing-card.small .card-name{font-weight:800;text-align:center}
+@keyframes star-name-glow{from{text-shadow:0 0 5px #b58aff44,0 0 10px #8d5cff22;transform:translateY(0)}to{text-shadow:0 0 9px #d5baffaa,0 0 22px #8d5cff88;transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.playing-card .card-name{animation:none}}
