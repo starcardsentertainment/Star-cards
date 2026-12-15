@@ -572,11 +572,11 @@ export const deck = [
     "age": 39,
     "experience": 16,
     "movies": 45,
-    "highestGrossing": 0,
+    "highestGrossing": 250,
     "totalCollection": 1000,
     "portrait": "/portraits/female-placeholder.svg",
     "cardCode": "2♠",
-    "highestMovie": "The Family Man 2"
+    "highestMovie": "Mersal (2017)"
   },
   {
     "id": "3♠",
