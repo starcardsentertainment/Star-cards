@@ -320,11 +320,11 @@ export const deck = [
     "age": 75,
     "experience": 54,
     "movies": 420,
-    "highestGrossing": 100,
+    "highestGrossing": 135,
     "totalCollection": 1800,
     "portrait": "/portraits/male-placeholder.svg",
     "cardCode": "10♥",
-    "highestMovie": "Madhura Raja"
+    "highestMovie": "O.M: Operation Mole"
   },
   {
     "id": "J♥",
