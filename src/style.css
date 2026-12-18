@@ -15,7 +15,7 @@
 .selectable-card .stat-choice:not(:disabled)::after{content:'TAP';font-size:7px;letter-spacing:1px;color:#d9c7ff;align-self:flex-end}
 .selectable-card .stat-choice:not(:disabled):active{transform:scale(.97)}
 
-.portrait-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#17152a;z-index:1}
+.portrait-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;background:#17152a;z-index:1}
 .portrait.has-image .portrait-glow,.portrait.has-image .silhouette,.portrait.has-image small{display:none}
 
 /* Animated reveal for the selected stat and round winner. */
@@ -128,4 +128,8 @@
 
 /* Preserve the complete celebrity portrait instead of zoom-cropping the face. */
 .online-active-card .portrait{height:clamp(150px,42vw,220px);background:#17152a}
-.online-active-card .portrait-image{object-fit:contain;object-position:center}
+.online-active-card .portrait-image{object-fit:cover;object-position:center 24%}
+
+/* Artwork files are full card compositions; crop to their portrait window so stats appear only once in the live card UI. */
+.playing-card .portrait{overflow:hidden}
+.playing-card .portrait-image{object-fit:cover;object-position:center 24%}
