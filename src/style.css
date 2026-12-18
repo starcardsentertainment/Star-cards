@@ -120,3 +120,8 @@
 /* Keep the online multiplayer section label clear of the Home/back link. */
 .online-panel>.back{display:flex;width:max-content;margin-bottom:24px}
 .online-panel>.eyebrow{display:block;text-align:center;margin:8px auto 14px}
+
+/* Explicit two-row layout for online page navigation and section title. */
+.online-heading{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;gap:14px;width:100%;margin:12px 0 28px}
+.online-heading>.back{display:flex;justify-self:start;width:max-content;margin:0;padding:8px 0}
+.online-heading>.eyebrow{display:flex;justify-content:center;align-items:center;width:100%;margin:0;text-align:center}
