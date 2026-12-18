@@ -15,7 +15,7 @@
 .selectable-card .stat-choice:not(:disabled)::after{content:'TAP';font-size:7px;letter-spacing:1px;color:#d9c7ff;align-self:flex-end}
 .selectable-card .stat-choice:not(:disabled):active{transform:scale(.97)}
 
-.portrait-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:1}
+.portrait-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#17152a;z-index:1}
 .portrait.has-image .portrait-glow,.portrait.has-image .silhouette,.portrait.has-image small{display:none}
 
 /* Animated reveal for the selected stat and round winner. */
@@ -125,3 +125,7 @@
 .online-heading{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;gap:14px;width:100%;margin:12px 0 28px}
 .online-heading>.back{display:flex;justify-self:start;width:max-content;margin:0;padding:8px 0}
 .online-heading>.eyebrow{display:flex;justify-content:center;align-items:center;width:100%;margin:0;text-align:center}
+
+/* Preserve the complete celebrity portrait instead of zoom-cropping the face. */
+.online-active-card .portrait{height:clamp(150px,42vw,220px);background:#17152a}
+.online-active-card .portrait-image{object-fit:contain;object-position:center}
