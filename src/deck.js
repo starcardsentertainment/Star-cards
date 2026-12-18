@@ -42,7 +42,7 @@ export const deck = [
     "portrait": "/portraits/ajith_kumar_3-diamond.png",
     "portraitMovie": "Good Bad Ugly",
     "cardCode": "3♦",
-    "highestMovie": "Thunivu"
+    "highestMovie": "Good Bad Ugly"
   },
   {
     "id": "4♦",
