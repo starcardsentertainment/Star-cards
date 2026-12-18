@@ -169,7 +169,7 @@ export default function App(){
    finally{setOnlineBusy(false);}
  };
  const createOnlineRoom=async()=>{
-   setOnlineError('');setOnlineBusy(true);
+   setOnlineError('');setRoomPlayers([]);setOnlineGame(null);setOnlineCards([]);setOnlineRoundResult(null);setOnlineBusy(true);
    try{
      const {data,error}=await supabase.rpc('create_game_room');
      if(error)throw error;
@@ -180,7 +180,7 @@ export default function App(){
    finally{setOnlineBusy(false);}
  };
  const joinOnlineRoom=async(e)=>{
-   e.preventDefault();setOnlineError('');setOnlineBusy(true);
+   e.preventDefault();setOnlineError('');setRoomPlayers([]);setOnlineGame(null);setOnlineCards([]);setOnlineRoundResult(null);setOnlineBusy(true);
    try{
      const {data,error}=await supabase.rpc('join_game_room',{p_room_code:roomCode.trim().toUpperCase()});
      if(error)throw error;
@@ -216,7 +216,7 @@ export default function App(){
    <div className="game-head"><button className="back" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('home');}}><ArrowLeft size={17}/> Exit game</button><div className="round">ROUND <b>{onlineGame?.round_number||1}</b></div><span className="live-dot">LIVE</span></div>
    {onlineGame?.status==='finished'?<div className="winner-panel"><Trophy size={42}/><div className="eyebrow">MATCH COMPLETE</div><h2>{onlineGame.winner_id===session?.user?.id?'You win!':`Player ${roomPlayers.find(p=>p.player_id===onlineGame.winner_id)?.seat_number||''} wins!`}</h2><p>The full deck has been collected.</p><button className="primary" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('home');}}>HOME</button></div>:<>
      <div className="online-score"><div><span>YOUR CARDS</span><b>{onlineCards.length}</b></div><div><span>PLAYERS IN MATCH</span><b>{roomPlayers.length}/4</b></div></div>
-     <div className="turn-banner">{onlineGame?.current_turn===session?.user?.id?'Your turn — choose a statistic.':`Waiting for Player ${roomPlayers.find(p=>p.player_id===onlineGame?.current_turn)?.seat_number||''} to choose a statistic.`}</div>
+     <div className="online-room-roster">{roomPlayers.map(player=><div className={player.player_id===onlineGame?.current_turn?'is-current':''} key={player.player_id}><span>PLAYER {player.seat_number}{player.player_id===session?.user?.id?' · YOU':''}</span><b>{player.player_id===onlineGame?.current_turn?'CHOOSING NEXT':'IN MATCH'}</b></div>)}</div><div className="turn-banner">{onlineGame?.current_turn===session?.user?.id?'Your turn — choose a statistic.':`Waiting for Player ${roomPlayers.find(p=>p.player_id===onlineGame?.current_turn)?.seat_number||''} to choose a statistic.`}</div>
      {onlineRoundResult&&<div className="round-reveal online-result"><div className="reveal-kicker">LAST ROUND · STAT SELECTED</div><h3>{stats.find(x=>x.key===({age:'age',experience:'experience_years',movies:'total_movies',highestGrossing:'highest_movie_collection',totalCollection:'total_collection'})[onlineRoundResult.selected_stat])?.label||onlineRoundResult.stat_label}</h3><div className="round-player-results">{(onlineRoundResult.round_results||[]).map(result=>{const isYou=result.player_id===session?.user?.id;const isWinner=result.player_id===onlineRoundResult.winner_id;return <div className={`round-player-result ${isWinner?'round-player-winner':''}`} key={result.player_id}><span>PLAYER {result.seat_number}{isYou?' · YOU':''}</span><strong>{result.card_name}</strong><b>{fmt(result.value)}{stats.find(x=>x.key===({age:'age',experience:'experience_years',movies:'total_movies',highestGrossing:'highest_movie_collection',totalCollection:'total_collection'})[onlineRoundResult.selected_stat])?.suffix}</b></div>;})}</div><div className="reveal-winner">{onlineRoundResult.winner_id===session?.user?.id?'YOU WON THE ROUND!':`PLAYER ${roomPlayers.find(p=>p.player_id===onlineRoundResult.winner_id)?.seat_number||''} WON THE ROUND!`}</div></div>}
      {onlineCards.length>0?<div className="online-active-card"><label>YOUR ACTIVE CARD · {onlineCards.length} IN YOUR HAND · {onlineGame?.current_turn===session?.user?.id?'TAP A STAT TO PLAY':'WAITING FOR YOUR TURN'}</label><Card card={onlineCards[0]} selectable disabled={onlineGame?.current_turn!==session?.user?.id||onlineRoundBusy} onSelect={submitOnlineStat}/></div>:<p className="online-alert">You have been eliminated. Watch the remaining players battle for the deck.</p>}
      {onlineError&&<p className="online-alert">{onlineError}</p>}
