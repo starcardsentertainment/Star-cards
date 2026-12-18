@@ -100,3 +100,19 @@
  .deck-item .stat span{font-size:8px}
  .deck-item .stat b{font-size:10px}
 }
+
+
+/* Four-player online match layout. */
+.online-room-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.online-room-roster>div{display:grid;gap:5px;padding:10px 12px;border:1px solid #ffffff1c;border-radius:11px;background:#ffffff08}
+.online-room-roster span{font-size:10px;letter-spacing:1px;color:#aaa6c2}
+.online-room-roster b{font-size:10px;color:#cfc4ed;letter-spacing:.8px}
+.online-room-roster .is-current{border-color:#8b6be8;background:#6d4ab52b;box-shadow:0 0 12px #8b6be833}
+.round-player-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.round-player-result{display:grid;gap:5px;min-width:0;padding:12px 9px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff08;text-align:left}
+.round-player-result>span{font-size:9px;letter-spacing:1px;color:#aaa6c2}
+.round-player-result>strong{font-size:13px;line-height:1.2;color:#fff;overflow-wrap:anywhere}
+.round-player-result>b{font:800 21px 'Barlow Condensed',sans-serif;color:#e4d8ff}
+.round-player-result.round-player-winner{border-color:#6df5b5;background:#1b704c33;box-shadow:0 0 16px #51e7a644}
+.round-player-result.round-player-winner>b{color:#83ffbf;text-shadow:0 0 12px #43f5a5}
+@media(max-width:380px){.round-player-results{gap:6px}.round-player-result{padding:10px 7px}.round-player-result>strong{font-size:11px}}
