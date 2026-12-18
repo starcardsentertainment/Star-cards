@@ -9,7 +9,7 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 1968,
     "totalCollection": 4200,
-    "portrait": "/portraits/SC01-aamir-khan-dangal.webp",
+    "portrait": "/portraits/aamir_khan_a-diamond.png",
     "portraitMovie": "Dangal",
     "cardCode": "A♦",
     "highestMovie": "Dangal"
@@ -24,7 +24,7 @@ export const deck = [
     "movies": 115,
     "highestGrossing": 367,
     "totalCollection": 6600,
-    "portrait": "/portraits/SC02-ajay-devgn-tanhaji.webp",
+    "portrait": "/portraits/ajay_devgn_2-diamond.png",
     "portraitMovie": "Tanhaji",
     "cardCode": "2♦",
     "highestMovie": "Tanhaji"
@@ -39,7 +39,7 @@ export const deck = [
     "movies": 65,
     "highestGrossing": 250,
     "totalCollection": 1800,
-    "portrait": "/portraits/SC03-ajith-kumar-good-bad-ugly.webp",
+    "portrait": "/portraits/ajith_kumar_3-diamond.png",
     "portraitMovie": "Good Bad Ugly",
     "cardCode": "3♦",
     "highestMovie": "Thunivu"
@@ -54,7 +54,7 @@ export const deck = [
     "movies": 150,
     "highestGrossing": 304,
     "totalCollection": 9400,
-    "portrait": "/portraits/SC04-akshay-kumar-stree-2.webp",
+    "portrait": "/portraits/akshay_kumar_4-diamond.png",
     "portraitMovie": "Stree 2",
     "cardCode": "4♦",
     "highestMovie": "Good Newwz"
@@ -69,7 +69,7 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 419,
     "totalCollection": 2100,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/alia_bhatt_5-diamond.png",
     "cardCode": "5♦",
     "highestMovie": "Brahmastra: Part One – Shiva"
   },
@@ -83,7 +83,7 @@ export const deck = [
     "movies": 30,
     "highestGrossing": 1650,
     "totalCollection": 3500,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/allu_arjun_6-diamond.png",
     "cardCode": "6♦",
     "highestMovie": "Pushpa 2: The Rule"
   },
@@ -97,7 +97,7 @@ export const deck = [
     "movies": 55,
     "highestGrossing": 30,
     "totalCollection": 250,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/ankush_chaudhari_7-diamond.png",
     "cardCode": "7♦",
     "highestMovie": "Dagdi Chawl"
   },
@@ -111,7 +111,7 @@ export const deck = [
     "movies": 155,
     "highestGrossing": 240,
     "totalCollection": 2500,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/chiranjeevi_8-diamond.png",
     "cardCode": "8♦",
     "highestMovie": "Sye Raa Narasimha Reddy"
   },
@@ -125,7 +125,7 @@ export const deck = [
     "movies": 35,
     "highestGrossing": 1050,
     "totalCollection": 3200,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/deepika_padukone_9-diamond.png",
     "cardCode": "9♦",
     "highestMovie": "Pathaan"
   },
@@ -139,7 +139,7 @@ export const deck = [
     "movies": 40,
     "highestGrossing": 50,
     "totalCollection": 350,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/dev_10-diamond.png",
     "cardCode": "10♦",
     "highestMovie": "Amazon Obhijaan"
   },
@@ -153,7 +153,7 @@ export const deck = [
     "movies": 55,
     "highestGrossing": 118,
     "totalCollection": 1300,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/dhanush_j-diamond.png",
     "cardCode": "J♦",
     "highestMovie": "Vaathi"
   },
@@ -167,7 +167,7 @@ export const deck = [
     "movies": 35,
     "highestGrossing": 318,
     "totalCollection": 900,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/diljit_dosanjh_q-diamond.png",
     "cardCode": "Q♦",
     "highestMovie": "Good Newwz"
   },
@@ -181,7 +181,7 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 110,
     "totalCollection": 650,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/dulquer_salmaan_k-diamond.png",
     "cardCode": "K♦",
     "highestMovie": "Lucky Baskhar"
   },
@@ -195,7 +195,7 @@ export const deck = [
     "movies": 55,
     "highestGrossing": 156,
     "totalCollection": 650,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/fahadh_faasil_a-heart.png",
     "cardCode": "A♥",
     "highestMovie": "Aavesham"
   },
@@ -209,7 +209,7 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 100,
     "totalCollection": 400,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/gippy_grewal_2-heart.png",
     "cardCode": "2♥",
     "highestMovie": "Carry on Jatta 3"
   },
@@ -223,7 +223,7 @@ export const deck = [
     "movies": 30,
     "highestGrossing": 475,
     "totalCollection": 3600,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/hrithik_roshan_3-heart.png",
     "cardCode": "3♥",
     "highestMovie": "War"
   },
@@ -237,7 +237,7 @@ export const deck = [
     "movies": 100,
     "highestGrossing": 58,
     "totalCollection": 450,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/jisshu_sengupta_4-heart.png",
     "cardCode": "4♥",
     "highestMovie": "Mardaani"
   },
@@ -251,7 +251,7 @@ export const deck = [
     "movies": 35,
     "highestGrossing": 1300,
     "totalCollection": 2400,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/jr_ntr_5-heart.png",
     "cardCode": "5♥",
     "highestMovie": "RRR"
   },
@@ -265,7 +265,7 @@ export const deck = [
     "movies": 230,
     "highestGrossing": 435,
     "totalCollection": 2600,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/kamal_haasan_6-heart.png",
     "cardCode": "6♥",
     "highestMovie": "Vikram"
   },
@@ -279,7 +279,7 @@ export const deck = [
     "movies": 65,
     "highestGrossing": 401,
     "totalCollection": 2800,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/kareena_kapoor_khan_7-heart.png",
     "cardCode": "7♥",
     "highestMovie": "3 Idiots"
   },
@@ -293,7 +293,7 @@ export const deck = [
     "movies": 53,
     "highestGrossing": 252,
     "totalCollection": 1287,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/keerthy_suresh_8-heart.png",
     "portraitMovie": "Sarkar",
     "cardCode": "8♥",
     "highestMovie": "Sarkar (2018)"
@@ -308,7 +308,7 @@ export const deck = [
     "movies": 30,
     "highestGrossing": 175,
     "totalCollection": 1800,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/mahesh_babu_9-heart.png",
     "cardCode": "9♥",
     "highestMovie": "Maharshi"
   },
@@ -322,7 +322,7 @@ export const deck = [
     "movies": 420,
     "highestGrossing": 135,
     "totalCollection": 1800,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/mammootty_10-heart.png",
     "cardCode": "10♥",
     "highestMovie": "O.M: Operation Mole"
   },
@@ -336,7 +336,7 @@ export const deck = [
     "movies": 55,
     "highestGrossing": 175,
     "totalCollection": 500,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/manju_warrier_j-heart.png",
     "cardCode": "J♥",
     "highestMovie": "Lucifer"
   },
@@ -350,7 +350,7 @@ export const deck = [
     "movies": 350,
     "highestGrossing": 268.08,
     "totalCollection": 2200,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/mohanlal_q-heart.png",
     "cardCode": "Q♥",
     "highestMovie": "L2: Empuraan"
   },
@@ -364,7 +364,7 @@ export const deck = [
     "movies": 80,
     "highestGrossing": 1148,
     "totalCollection": 2200,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/nayanthara_k-heart.png",
     "cardCode": "K♥",
     "highestMovie": "Jawan"
   },
@@ -378,7 +378,7 @@ export const deck = [
     "movies": 35,
     "highestGrossing": 30,
     "totalCollection": 180,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/parvathy_thiruvothu_a-club.png",
     "cardCode": "A♣",
     "highestMovie": "Take Off"
   },
@@ -392,7 +392,7 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 1811,
     "totalCollection": 5000,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/prabhas_2-club.png",
     "cardCode": "2♣",
     "highestMovie": "Baahubali 2: The Conclusion"
   },
@@ -406,7 +406,7 @@ export const deck = [
     "movies": 110,
     "highestGrossing": 250,
     "totalCollection": 1000,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/prithviraj_sukumaran_3-club.png",
     "cardCode": "3♣",
     "highestMovie": "Empuraan"
   },
@@ -420,7 +420,7 @@ export const deck = [
     "movies": 300,
     "highestGrossing": 20,
     "totalCollection": 450,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/prosenjit_chatterjee_4-club.png",
     "cardCode": "4♣",
     "highestMovie": "Jaatishwar"
   },
@@ -434,7 +434,7 @@ export const deck = [
     "movies": 170,
     "highestGrossing": 836,
     "totalCollection": 6500,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/rajinikanth_5-club.png",
     "cardCode": "5♣",
     "highestMovie": "Jailer 2"
   },
@@ -448,7 +448,7 @@ export const deck = [
     "movies": 20,
     "highestGrossing": 105,
     "totalCollection": 350,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/rakshit_shetty_6-club.png",
     "cardCode": "6♣",
     "highestMovie": "777 Charlie"
   },
@@ -462,7 +462,7 @@ export const deck = [
     "movies": 20,
     "highestGrossing": 1300,
     "totalCollection": 2200,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/ram_charan_7-club.png",
     "cardCode": "7♣",
     "highestMovie": "RRR"
   },
@@ -476,7 +476,7 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 918,
     "totalCollection": 5800,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/ranbir_kapoor_8-club.png",
     "cardCode": "8♣",
     "highestMovie": "Animal"
   },
@@ -490,7 +490,7 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 572,
     "totalCollection": 6100,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/ranveer_singh_9-club.png",
     "cardCode": "9♣",
     "highestMovie": "Padmaavat"
   },
@@ -504,7 +504,7 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 1650,
     "totalCollection": 1200,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/rashmika_mandanna_10-club.png",
     "cardCode": "10♣",
     "highestMovie": "Pushpa 2: The Rule"
   },
@@ -518,7 +518,7 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 400,
     "totalCollection": 550,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/rishab_shetty_j-club.png",
     "cardCode": "J♣",
     "highestMovie": "Kantara"
   },
@@ -532,7 +532,7 @@ export const deck = [
     "movies": 150,
     "highestGrossing": 25,
     "totalCollection": 300,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/rituparna_sengupta_q-club.png",
     "cardCode": "Q♣",
     "highestMovie": "Parineeta"
   },
@@ -546,7 +546,7 @@ export const deck = [
     "movies": 50,
     "highestGrossing": 25,
     "totalCollection": 220,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/sai_tamhankar_k-club.png",
     "cardCode": "K♣",
     "highestMovie": "Duniyadari"
   },
@@ -560,7 +560,7 @@ export const deck = [
     "movies": 85,
     "highestGrossing": 918,
     "totalCollection": 7500,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/salman_khan_a-spade.png",
     "cardCode": "A♠",
     "highestMovie": "Bajrangi Bhaijaan"
   },
@@ -574,7 +574,7 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 250,
     "totalCollection": 1000,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/samantha_ruth_prabhu_2-spade.png",
     "cardCode": "2♠",
     "highestMovie": "Mersal (2017)"
   },
@@ -588,7 +588,7 @@ export const deck = [
     "movies": 95,
     "highestGrossing": 1148,
     "totalCollection": 7700,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/shah_rukh_khan_3-spade.png",
     "cardCode": "3♠",
     "highestMovie": "Jawan"
   },
@@ -602,7 +602,7 @@ export const deck = [
     "movies": 125,
     "highestGrossing": 600,
     "totalCollection": 900,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/shiva_rajkumar_4-spade.png",
     "cardCode": "4♠",
     "highestMovie": "Jailer"
   },
@@ -616,7 +616,7 @@ export const deck = [
     "movies": 25,
     "highestGrossing": 100,
     "totalCollection": 350,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/sonam_bajwa_5-spade.png",
     "cardCode": "5♠",
     "highestMovie": "Carry on Jatta 3"
   },
@@ -630,7 +630,7 @@ export const deck = [
     "movies": 60,
     "highestGrossing": 35,
     "totalCollection": 250,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/subodh_bhave_6-spade.png",
     "cardCode": "6♠",
     "highestMovie": "Katyar Kaljat Ghusali"
   },
@@ -644,7 +644,7 @@ export const deck = [
     "movies": 60,
     "highestGrossing": 160,
     "totalCollection": 700,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/sudeep_7-spade.png",
     "cardCode": "7♠",
     "highestMovie": "Vikrant Rona"
   },
@@ -658,7 +658,7 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 175,
     "totalCollection": 1500,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/suriya_8-spade.png",
     "cardCode": "8♠",
     "highestMovie": "Etharkkum Thunindhavan"
   },
@@ -672,7 +672,7 @@ export const deck = [
     "movies": 50,
     "highestGrossing": 25,
     "totalCollection": 250,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/swapnil_joshi_9-spade.png",
     "cardCode": "9♠",
     "highestMovie": "Mumbai-Pune-Mumbai 2"
   },
@@ -686,7 +686,7 @@ export const deck = [
     "movies": 45,
     "highestGrossing": 180,
     "totalCollection": 650,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/tovino_thomas_10-spade.png",
     "cardCode": "10♠",
     "highestMovie": "2018"
   },
@@ -700,7 +700,7 @@ export const deck = [
     "movies": 65,
     "highestGrossing": 345,
     "totalCollection": 1400,
-    "portrait": "/portraits/female-placeholder.svg",
+    "portrait": "/portraits/trisha_krishnan_j-spade.png",
     "cardCode": "J♠",
     "highestMovie": "Ponniyin Selvan: II"
   },
@@ -714,7 +714,7 @@ export const deck = [
     "movies": 70,
     "highestGrossing": 620,
     "totalCollection": 3500,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/vijay_q-spade.png",
     "cardCode": "Q♠",
     "highestMovie": "Leo"
   },
@@ -728,7 +728,7 @@ export const deck = [
     "movies": 20,
     "highestGrossing": 1250,
     "totalCollection": 1600,
-    "portrait": "/portraits/male-placeholder.svg",
+    "portrait": "/portraits/yash_k-spade.png",
     "cardCode": "K♠",
     "highestMovie": "KGF: Chapter 2"
   }
