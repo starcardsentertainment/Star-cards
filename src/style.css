@@ -116,3 +116,7 @@
 .round-player-result.round-player-winner{border-color:#6df5b5;background:#1b704c33;box-shadow:0 0 16px #51e7a644}
 .round-player-result.round-player-winner>b{color:#83ffbf;text-shadow:0 0 12px #43f5a5}
 @media(max-width:380px){.round-player-results{gap:6px}.round-player-result{padding:10px 7px}.round-player-result>strong{font-size:11px}}
+
+/* Keep the online multiplayer section label clear of the Home/back link. */
+.online-panel>.back{display:flex;width:max-content;margin-bottom:24px}
+.online-panel>.eyebrow{display:block;text-align:center;margin:8px auto 14px}
