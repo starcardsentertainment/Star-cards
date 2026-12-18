@@ -52,12 +52,12 @@ export const deck = [
     "age": 59,
     "experience": 34,
     "movies": 150,
-    "highestGrossing": 304,
+    "highestGrossing": 691,
     "totalCollection": 9400,
     "portrait": "/portraits/akshay_kumar_4-diamond.png",
     "portraitMovie": "Stree 2",
     "cardCode": "4♦",
-    "highestMovie": "Good Newwz"
+    "highestMovie": "2.0"
   },
   {
     "id": "5♦",
