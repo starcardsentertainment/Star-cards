@@ -55,7 +55,7 @@ export const deck = [
     "highestGrossing": 691,
     "totalCollection": 9400,
     "portrait": "/portraits/akshay_kumar_4-diamond.png",
-    "portraitMovie": "Stree 2",
+    "portraitMovie": "2.0",
     "cardCode": "4♦",
     "highestMovie": "2.0"
   },
