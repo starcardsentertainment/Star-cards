@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase, supabaseConfigured } from './lib/supabase.js';
 import { deck as allCards } from './deck.js';
 import { Sparkles, Layers, Trophy, RotateCcw, ArrowLeft, Users, Info, Search } from 'lucide-react';
@@ -11,6 +11,8 @@ const stats = [
   {key:'totalCollection', label:'Total collection', suffix:' Cr'}
 ];
 const fmt = (v) => Number(v).toLocaleString('en-IN');
+const onlineStatKeys = {age:'age',experience_years:'experience',total_movies:'movies',highest_movie_collection:'highestGrossing',total_collection:'totalCollection'};
+const getOnlineStat = (value) => stats.find(stat=>stat.key===value || stat.key===onlineStatKeys[value]);
 function playGameSound(type){
  try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A(),n=c.currentTime;
  const notes=type==='select'?[660,880]:type==='win'?[523,659,784,1047]:[440,349,262];
@@ -56,21 +58,30 @@ export default function App(){
  const [onlineCards,setOnlineCards]=useState([]);
  const [onlineRoundResult,setOnlineRoundResult]=useState(null);
  const [onlineRoundBusy,setOnlineRoundBusy]=useState(false);
+ const onlineRefreshRef=useRef({running:false,pending:false});
  const loadOnlineGame=async()=>{
    if(!room?.id || !session?.user?.id) return;
-   const {data:gameData,error:gameError}=await supabase.from('games').select('id,status,current_turn,round_number,winner_id').eq('room_id',room.id).maybeSingle();
-   if(gameError)throw gameError;
-   if(!gameData)return;
-   const [{data:handData,error:handError},{data:roundData,error:roundError}]=await Promise.all([
-     supabase.from('player_hands').select('card_position,celebrity:celebrities(id,name,gender,industry,age,experience_years,total_movies,highest_movie,highest_movie_collection,total_collection)').eq('game_id',gameData.id).eq('player_id',session.user.id).order('card_position'),
-     supabase.from('game_rounds').select('round_number,selected_stat,round_results,winner_id').eq('game_id',gameData.id).order('round_number',{ascending:false}).limit(1).maybeSingle()
-   ]);
-   if(handError)throw handError;
-   if(roundError)throw roundError;
-   setOnlineGame(gameData);
-   setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;const localCard=allCards.find(card=>card.name===c.name);return {...c,id:localCard?.id||c.id,cardCode:localCard?.cardCode,highestMovie:c.highest_movie,portrait:localCard?.portrait,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
-   setOnlineRoundResult(roundData||null);
-   setScreen('onlineGame');
+   // Serialize realtime and fallback refreshes so stale responses cannot overwrite newer turns.
+   if(onlineRefreshRef.current.running){onlineRefreshRef.current.pending=true;return;}
+   onlineRefreshRef.current.running=true;
+   try{
+     do{
+       onlineRefreshRef.current.pending=false;
+       const {data:gameData,error:gameError}=await supabase.from('games').select('id,status,current_turn,round_number,winner_id').eq('room_id',room.id).maybeSingle();
+       if(gameError)throw gameError;
+       if(!gameData)continue;
+       const [{data:handData,error:handError},{data:roundData,error:roundError}]=await Promise.all([
+         supabase.from('player_hands').select('card_position,celebrity:celebrities(id,name,gender,industry,age,experience_years,total_movies,highest_movie,highest_movie_collection,total_collection)').eq('game_id',gameData.id).eq('player_id',session.user.id).order('card_position'),
+         supabase.from('game_rounds').select('round_number,selected_stat,round_results,winner_id').eq('game_id',gameData.id).order('round_number',{ascending:false}).limit(1).maybeSingle()
+       ]);
+       if(handError)throw handError;
+       if(roundError)throw roundError;
+       setOnlineGame(gameData);
+       setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;const localCard=allCards.find(card=>card.name===c.name);return {...c,id:localCard?.id||c.id,cardCode:localCard?.cardCode,highestMovie:c.highest_movie,portrait:localCard?.portrait,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
+       setOnlineRoundResult(roundData||null);
+       setScreen('onlineGame');
+     }while(onlineRefreshRef.current.pending);
+   }finally{onlineRefreshRef.current.running=false;}
  };
  const submitOnlineStat=async(key)=>{
    if(!onlineGame || onlineRoundBusy)return;
@@ -124,12 +135,14 @@ export default function App(){
      finally{gameRefreshBusy=false;}
    };
    refreshRoom();
+   const pollId=window.setInterval(()=>{if(active)refreshGame();},2500);
    const channel=supabase.channel('star-cards-room-'+room.id)
      .on('postgres_changes',{event:'*',schema:'public',table:'room_players',filter:'room_id=eq.'+room.id},refreshRoom)
      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_rooms',filter:'id=eq.'+room.id},refreshRoom)
      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'games',filter:'room_id=eq.'+room.id},refreshGame)
+     .on('postgres_changes',{event:'INSERT',schema:'public',table:'game_rounds'},refreshGame)
      .subscribe();
-   return ()=>{active=false;supabase.removeChannel(channel);};
+   return ()=>{active=false;window.clearInterval(pollId);supabase.removeChannel(channel);};
  },[session,room?.id]);
  const industries=useMemo(()=>['All',...new Set(allCards.map(c=>c.industry))],[ ]);
  const start=()=>{const s=shuffle(allCards);setHands([s.slice(0,26),s.slice(26)]);setTurn(0);setRound(1);setChosen(null);setWinner(null);setHistory([]);setMessage('Player 1 chooses a stat.');setScreen('game');};
@@ -217,7 +230,7 @@ export default function App(){
    {onlineGame?.status==='finished'?<div className="winner-panel"><Trophy size={42}/><div className="eyebrow">MATCH COMPLETE</div><h2>{onlineGame.winner_id===session?.user?.id?'You win!':`Player ${roomPlayers.find(p=>p.player_id===onlineGame.winner_id)?.seat_number||''} wins!`}</h2><p>The full deck has been collected.</p><button className="primary" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('home');}}>HOME</button></div>:<>
      <div className="online-score"><div><span>YOUR CARDS</span><b>{onlineCards.length}</b></div><div><span>PLAYERS IN MATCH</span><b>{roomPlayers.length}/4</b></div></div>
      <div className="online-room-roster">{roomPlayers.map(player=><div className={player.player_id===onlineGame?.current_turn?'is-current':''} key={player.player_id}><span>PLAYER {player.seat_number}{player.player_id===session?.user?.id?' · YOU':''}</span><b>{player.player_id===onlineGame?.current_turn?'CHOOSING NEXT':'IN MATCH'}</b></div>)}</div><div className="turn-banner">{onlineGame?.current_turn===session?.user?.id?'Your turn — choose a statistic.':`Waiting for Player ${roomPlayers.find(p=>p.player_id===onlineGame?.current_turn)?.seat_number||''} to choose a statistic.`}</div>
-     {onlineRoundResult&&<div className="round-reveal online-result"><div className="reveal-kicker">LAST ROUND · STAT SELECTED</div><h3>{stats.find(x=>x.key===({age:'age',experience:'experience_years',movies:'total_movies',highestGrossing:'highest_movie_collection',totalCollection:'total_collection'})[onlineRoundResult.selected_stat])?.label||onlineRoundResult.stat_label}</h3><div className="round-player-results">{(onlineRoundResult.round_results||[]).map(result=>{const isYou=result.player_id===session?.user?.id;const isWinner=result.player_id===onlineRoundResult.winner_id;return <div className={`round-player-result ${isWinner?'round-player-winner':''}`} key={result.player_id}><span>PLAYER {result.seat_number}{isYou?' · YOU':''}</span><strong>{result.card_name}</strong><b>{fmt(result.value)}{stats.find(x=>x.key===({age:'age',experience:'experience_years',movies:'total_movies',highestGrossing:'highest_movie_collection',totalCollection:'total_collection'})[onlineRoundResult.selected_stat])?.suffix}</b></div>;})}</div><div className="reveal-winner">{onlineRoundResult.winner_id===session?.user?.id?'YOU WON THE ROUND!':`PLAYER ${roomPlayers.find(p=>p.player_id===onlineRoundResult.winner_id)?.seat_number||''} WON THE ROUND!`}</div></div>}
+     {onlineRoundResult&&<div className="round-reveal online-result"><div className="reveal-kicker">LAST ROUND · STAT SELECTED</div><h3>{getOnlineStat(onlineRoundResult.selected_stat)?.label||onlineRoundResult.stat_label||'Selected statistic'}</h3><div className="round-player-results">{(onlineRoundResult.round_results||[]).map(result=>{const isYou=result.player_id===session?.user?.id;const isWinner=result.player_id===onlineRoundResult.winner_id;return <div className={`round-player-result ${isWinner?'round-player-winner':''}`} key={result.player_id}><span>PLAYER {result.seat_number}{isYou?' · YOU':''}</span><strong>{result.card_name}</strong><b>{fmt(result.value)}{getOnlineStat(onlineRoundResult.selected_stat)?.suffix}</b></div>;})}</div><div className="reveal-winner">{onlineRoundResult.winner_id===session?.user?.id?'YOU WON THE ROUND!':`PLAYER ${roomPlayers.find(p=>p.player_id===onlineRoundResult.winner_id)?.seat_number||''} WON THE ROUND!`}</div></div>}
      {onlineCards.length>0?<div className="online-active-card"><label>YOUR ACTIVE CARD · {onlineCards.length} IN YOUR HAND · {onlineGame?.current_turn===session?.user?.id?'TAP A STAT TO PLAY':'WAITING FOR YOUR TURN'}</label><Card card={onlineCards[0]} selectable disabled={onlineGame?.current_turn!==session?.user?.id||onlineRoundBusy} onSelect={submitOnlineStat}/></div>:<p className="online-alert">You have been eliminated. Watch the remaining players battle for the deck.</p>}
      {onlineError&&<p className="online-alert">{onlineError}</p>}
    </>}
