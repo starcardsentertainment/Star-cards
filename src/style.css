@@ -151,3 +151,27 @@
 .stat-marker-0{top:45%}.stat-marker-1{top:54.5%}.stat-marker-2{top:64%}.stat-marker-3{top:73.5%}.stat-marker-4{top:83%}
 .artwork-round-winner{border:2px solid #79f5b7;box-shadow:0 0 0 2px #79f5b755,0 0 28px #52efa477}
 @media(hover:hover){.artwork-stat-hitarea:hover:not(:disabled){border-color:#ffe28a;background:#fff1a522;box-shadow:0 0 12px #ffd56a88}}
+
+
+/* Give the selectable artwork enough screen space for comfortable tapping. */
+.battle-selecting{align-items:flex-start;gap:12px}
+.battle-selecting .battle-player-card{min-width:0;display:flex;flex-direction:column;align-items:center}
+.battle-selecting .battle-player-card>label{width:100%;font-size:10px;letter-spacing:1.2px}
+.battle-selecting .battle-player-card .deck-artwork{width:100%;max-width:100%}
+.battle-selecting .battle-player-card.is-active{flex:1.65}
+.battle-selecting .battle-player-card.is-waiting{flex:1;opacity:.72}
+.battle-selecting .battle-player-card.is-active .deck-artwork{box-shadow:0 0 0 2px #b99cff66,0 12px 32px #000b,0 0 24px #9b72ff33}
+.battle-selecting.local-selecting{justify-content:center}
+.battle-selecting.local-selecting .battle-player-card{width:min(92vw,460px);flex:none}
+.battle-selecting.local-selecting .battle-player-card.is-active .deck-artwork{width:100%}
+.online-active-card .deck-artwork{width:min(92vw,460px);max-width:100%;box-shadow:0 0 0 2px #b99cff66,0 12px 32px #000b,0 0 24px #9b72ff33}
+@media(max-width:520px){
+ .battle-selecting{gap:8px;margin:18px auto;max-width:100%}
+ .battle-selecting .battle-player-card>label{font-size:9px;letter-spacing:.7px;min-height:24px}
+ .battle-selecting .battle-player-card.is-active{flex:1.8}
+ .battle-selecting .battle-player-card.is-waiting{flex:1}
+ .battle-selecting .versus{font-size:10px;padding-top:32px}
+ .battle-selecting.local-selecting .battle-player-card{width:min(92vw,460px)}
+ .online-active-card{margin:18px 0}
+ .online-active-card>label{font-size:11px;line-height:1.5;text-align:center}
+}
