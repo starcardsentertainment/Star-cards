@@ -101,6 +101,8 @@ export default function App(){
    try{
      const {data,error}=await supabase.rpc('play_game_round',{p_game_id:onlineGame.id,p_selected_stat:dbStat});
      if(error)throw error;
+     // Confirmation sound for the player who selected the statistic.
+     if(soundEnabled)playGameSound('select');
      setOnlineRoundResult(data);
      await loadOnlineGame();
    }catch(error){setOnlineError(error.message||'Could not play this round.');}
