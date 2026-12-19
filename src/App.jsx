@@ -151,6 +151,7 @@ export default function App(){
  const startLocal=()=>{setLocalMode(true);const s=shuffle(allCards);setHands([s.slice(0,26),s.slice(26)]);setTurn(0);setRound(1);setChosen(null);setWinner(null);setHistory([]);setMessage('Your turn — choose a statistic.');setScreen('game');};
  const play=(key)=>{
    if(chosen || !hands[0].length || !hands[1].length) return;
+   if(!stats.some(s=>s.key===key)) return;
    if(soundEnabled)playGameSound('select');
    const a=hands[0][0],b=hands[1][0],stat=stats.find(s=>s.key===key);
    const p1=stat.lowerWins ? a[key]<b[key] : a[key]>b[key];
