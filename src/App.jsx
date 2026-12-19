@@ -162,11 +162,11 @@ export default function App(){
    setChosen({key,a,b,winner:won,tie});
    setHands(next);
    setHistory(h=>[{round,stat:stat.label,winner:tie?'Tie':`Player ${won+1}`,a:a.name,b:b.name},...h].slice(0,8));
-   setMessage(tie?`Tie! Player ${turn+1} keeps the cards.`:`Player ${won+1} wins the round!`);
+   setMessage(tie?(localMode?'Tie! You keep the cards.':`Tie! Player ${turn+1} keeps the cards.`):(localMode?(won===0?'You win the round!':'Computer wins the round!'):`Player ${won+1} wins the round!`));
    if(soundEnabled)playGameSound(tie?'select':won===turn?'win':'lose');
    if(next[0].length===0 || next[1].length===0) setWinner(next[0].length===0?1:0);
  };
- const nextRound=()=>{setChosen(null);setTurn(w=>chosen?.tie?w:chosen?.winner??0);setRound(r=>r+1);setMessage(`Player ${(chosen?.tie?turn:chosen?.winner??0)+1} chooses a stat.`);};
+ const nextRound=()=>{setChosen(null);setTurn(w=>chosen?.tie?w:chosen?.winner??0);setRound(r=>r+1);setMessage(localMode?((chosen?.tie?turn:chosen?.winner??0)===0?'Your turn — choose a statistic.':'Computer is choosing a statistic…'):`Player ${(chosen?.tie?turn:chosen?.winner??0)+1} chooses a stat.`);};
  const reset=()=>{setScreen('home');setChosen(null);setWinner(null);setLocalMode(false);};
  useEffect(()=>{if(screen!=='game'||!localMode||turn!==1||chosen||winner!==null||!hands[0].length||!hands[1].length)return;const timer=window.setTimeout(()=>{const human=hands[0][0],cpu=hands[1][0];const best=stats.map(st=>({key:st.key,score:st.lowerWins?(cpu[st.key]<human[st.key]?1:0):(cpu[st.key]>human[st.key]?1:0)})).sort((a,b)=>b.score-a.score)[0];play(best.key);},850);return()=>window.clearTimeout(timer);},[screen,localMode,turn,chosen,winner,hands]);
  const resendConfirmation=async()=>{
