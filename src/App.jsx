@@ -73,14 +73,16 @@ function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
    setRows(bands.length===5?bands:[]);
   }catch{setRows([]);}
  };
- return <div role="group" aria-label="Choose one of the five printed card statistics" className="artwork-stat-overlay">
-  {rows.length===5?rows.map((r,i)=><button key={stats[i].key} type="button" disabled={disabled} aria-label={`Choose ${stats[i].label}`} onClick={()=>onSelect?.(stats[i].key)} style={{top:`${r.top*100}%`,height:`${Math.max(r.height*100,4.5)}%`}} className={`artwork-stat-target ${highlightedStat===stats[i].key?'is-selected':''}`} />):null}
+ return <div className="artwork-stat-layer">
+  <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" onLoad={e=>detectRows(e.currentTarget)} />
+  <div role="group" aria-label="Choose one of the five printed card statistics" className="artwork-stat-overlay">
+   {rows.length===5?rows.map((r,i)=><button key={stats[i].key} type="button" disabled={disabled} aria-label={`Choose ${stats[i].label}`} onClick={()=>onSelect?.(stats[i].key)} style={{top:`${r.top*100}%`,height:`${Math.max(r.height*100,4.5)}%`}} className={`artwork-stat-target ${highlightedStat===stats[i].key?'is-selected':''}`} />):null}
+  </div>
  </div>;
 }
 function Card({card,back=false,small=false,selectable=false,disabled=false,onSelect,highlightedStat=null,winningCard=false,artworkOnly=false}) {
   if(artworkOnly) return <div className={`deck-artwork ${highlightedStat?'has-selected-stat':''} ${winningCard?'artwork-round-winner':''}`}><img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />{highlightedStat&&<span aria-hidden="true" className={`artwork-selected-marker stat-marker-${stats.findIndex(s=>s.key===highlightedStat)}`} />}</div>;
   if(selectable && card?.portrait) return <div className={`deck-artwork interactive-artwork ${highlightedStat?'has-selected-stat':''} ${winningCard?'artwork-round-winner':''}`} style={{position:'relative',width:'100%'}}>
-    <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" onLoad={e=>e.currentTarget.parentElement.querySelector('.artwork-stat-overlay')?.dispatchEvent(new CustomEvent('artwork-loaded'))} />
     <ArtworkStatButtons card={card} disabled={disabled} onSelect={onSelect} highlightedStat={highlightedStat}/>
   </div>;
   if(back) return <div className={`playing-card card-back ${small?'small':''}`}><div className="back-stars">✦ ✧ ✦</div><b>STAR<br/>CARDS</b><span>INDIAN CINEMA DECK</span></div>;
