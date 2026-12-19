@@ -55,13 +55,33 @@ function playGameSound(type){
  }catch(e){}
 }
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
+ const [rows,setRows]=useState([]);
+ const detectRows=(img)=>{
+  try{
+   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+   const {data,width,height}=ctx.getImageData(0,0,canvas.width,canvas.height);
+   const x0=Math.floor(width*.48),x1=Math.floor(width*.995),y0=Math.floor(height*.20),y1=Math.floor(height*.86);
+   const counts=[];
+   for(let y=y0;y<y1;y++){let n=0;for(let x=x0;x<x1;x++){const p=(y*width+x)*4,r=data[p],g=data[p+1],b=data[p+2];if(r>125&&b>125&&g<155&&Math.max(r,b)-g>55)n++;}counts.push({y,n});}
+   const threshold=Math.max(12,Math.round((x1-x0)*.025));let bands=[],start=null,last=null;
+   for(const v of counts){if(v.n>=threshold){if(start===null)start=v.y;last=v.y;}else if(start!==null&&v.y-last>12){if(last-start>=8&&last-start<=125)bands.push({top:start/height,height:(last-start+1)/height});start=null;last=null;}}
+   if(start!==null&&last-start>=8)bands.push({top:start/height,height:(last-start+1)/height});
+   bands=bands.filter(b=>b.top>.22&&b.top<.84);
+   if(bands.length>5){const chosen=[];for(const b of bands){if(!chosen.length||b.top-(chosen[chosen.length-1].top+chosen[chosen.length-1].height)>.012)chosen.push(b);}bands=chosen;}
+   setRows(bands.length===5?bands:[]);
+  }catch{setRows([]);}
+ };
+ return <div role="group" aria-label="Choose one of the five printed card statistics" className="artwork-stat-overlay">
+  {rows.length===5?rows.map((r,i)=><button key={stats[i].key} type="button" disabled={disabled} aria-label={`Choose ${stats[i].label}`} onClick={()=>onSelect?.(stats[i].key)} style={{top:`${r.top*100}%`,height:`${Math.max(r.height*100,4.5)}%`}} className={`artwork-stat-target ${highlightedStat===stats[i].key?'is-selected':''}`} />):null}
+ </div>;
+}
 function Card({card,back=false,small=false,selectable=false,disabled=false,onSelect,highlightedStat=null,winningCard=false,artworkOnly=false}) {
   if(artworkOnly) return <div className={`deck-artwork ${highlightedStat?'has-selected-stat':''} ${winningCard?'artwork-round-winner':''}`}><img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />{highlightedStat&&<span aria-hidden="true" className={`artwork-selected-marker stat-marker-${stats.findIndex(s=>s.key===highlightedStat)}`} />}</div>;
   if(selectable && card?.portrait) return <div className={`deck-artwork interactive-artwork ${highlightedStat?'has-selected-stat':''} ${winningCard?'artwork-round-winner':''}`} style={{position:'relative',width:'100%'}}>
-    <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />
-    <div role="group" aria-label="Choose a statistic printed on the card" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
-      {stats.map((s,i)=><button type="button" key={s.key} disabled={disabled} onClick={()=>onSelect?.(s.key)} aria-label={`Choose ${s.label}`} title={s.label} style={{position:'absolute',left:'55%',width:'43%',top:['34.2%','41.8%','49.1%','56.5%','63.9%'][i],height:'7.1%',padding:0,borderRadius:7,border:highlightedStat===s.key?'2px solid #ffe27a':'1px solid rgba(255,255,255,.16)',background:highlightedStat===s.key?'rgba(255,211,74,.24)':'rgba(8,8,20,.035)',boxShadow:highlightedStat===s.key?'0 0 12px rgba(255,210,65,.9),inset 0 0 8px rgba(255,225,120,.35)':'none',cursor:disabled?'not-allowed':'pointer',pointerEvents:'auto',opacity:disabled?.55:1}} />)}
-    </div>
+    <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" onLoad={e=>e.currentTarget.parentElement.querySelector('.artwork-stat-overlay')?.dispatchEvent(new CustomEvent('artwork-loaded'))} />
+    <ArtworkStatButtons card={card} disabled={disabled} onSelect={onSelect} highlightedStat={highlightedStat}/>
   </div>;
   if(back) return <div className={`playing-card card-back ${small?'small':''}`}><div className="back-stars">✦ ✧ ✦</div><b>STAR<br/>CARDS</b><span>INDIAN CINEMA DECK</span></div>;
   return <div className={`playing-card ${small?'small':''} ${selectable?'selectable-card':''} ${winningCard?'card-round-winner':''}`}>
