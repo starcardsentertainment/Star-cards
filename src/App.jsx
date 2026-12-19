@@ -68,8 +68,11 @@ function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
    const threshold=Math.max(12,Math.round((x1-x0)*.025));let bands=[],start=null,last=null;
    for(const v of counts){if(v.n>=threshold){if(start===null)start=v.y;last=v.y;}else if(start!==null&&v.y-last>12){if(last-start>=8&&last-start<=125)bands.push({top:start/height,height:(last-start+1)/height});start=null;last=null;}}
    if(start!==null&&last-start>=8)bands.push({top:start/height,height:(last-start+1)/height});
-   bands=bands.filter(b=>b.top>.22&&b.top<.84);
-   if(bands.length>5){const chosen=[];for(const b of bands){if(!chosen.length||b.top-(chosen[chosen.length-1].top+chosen[chosen.length-1].height)>.012)chosen.push(b);}bands=chosen;}
+   bands=bands.filter(b=>b.top>.22&&b.top<.84).sort((a,b)=>a.top-b.top);
+   // Each stat pill has two bright horizontal neon edges. Pair those edges;
+   // the small gap between consecutive pills is intentionally not paired.
+   const paired=[];for(let i=0;i<bands.length;i++){const first=bands[i],next=bands[i+1];if(next){const gap=next.top-(first.top+first.height);if(gap>.012&&gap<.09){paired.push({top:first.top,height:next.top+next.height-first.top});i++;continue;}}}
+   bands=paired.length===5?paired:bands;
    setRows(bands.length===5?bands:[]);
   }catch{setRows([]);}
  };
