@@ -61,6 +61,7 @@ export default function App(){
  const [onlineRoundResult,setOnlineRoundResult]=useState(null);
  const [onlineRoundBusy,setOnlineRoundBusy]=useState(false);
  const onlineRefreshRef=useRef({running:false,pending:false});
+ const lastOnlineSoundRef=useRef({gameId:null,roundNumber:0});
  const loadOnlineGame=async()=>{
    if(!room?.id || !session?.user?.id) return;
    // Serialize realtime and fallback refreshes so stale responses cannot overwrite newer turns.
@@ -78,6 +79,14 @@ export default function App(){
        ]);
        if(handError)throw handError;
        if(roundError)throw roundError;
+       // Play the round-result sound on every player's device when a new result arrives.
+       // The first fetch establishes a baseline, preventing old rounds from sounding on reload.
+       if(lastOnlineSoundRef.current.gameId!==gameData.id){
+         lastOnlineSoundRef.current={gameId:gameData.id,roundNumber:roundData?.round_number||0};
+       }else if(roundData?.round_number && roundData.round_number>lastOnlineSoundRef.current.roundNumber){
+         lastOnlineSoundRef.current.roundNumber=roundData.round_number;
+         if(soundEnabled)playGameSound(roundData.winner_id===session?.user?.id?'win':roundData.winner_id?'lose':'select');
+       }
        setOnlineGame(gameData);
        setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;const localCard=allCards.find(card=>card.name===c.name);return {...c,id:localCard?.id||c.id,cardCode:localCard?.cardCode,highestMovie:c.highest_movie,portrait:localCard?.portrait,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
        setOnlineRoundResult(roundData||null);
@@ -90,11 +99,9 @@ export default function App(){
    setOnlineError('');setOnlineRoundBusy(true);
    const dbStat=({age:'age',experience:'experience_years',movies:'total_movies',highestGrossing:'highest_movie_collection',totalCollection:'total_collection'})[key];
    try{
-     if(soundEnabled)playGameSound('select');
      const {data,error}=await supabase.rpc('play_game_round',{p_game_id:onlineGame.id,p_selected_stat:dbStat});
      if(error)throw error;
      setOnlineRoundResult(data);
-     if(soundEnabled)playGameSound(data?.winner_id===session?.user?.id?'win':data?.winner_id?'lose':'select');
      await loadOnlineGame();
    }catch(error){setOnlineError(error.message||'Could not play this round.');}
    finally{setOnlineRoundBusy(false);}
