@@ -20,7 +20,8 @@ function playGameSound(type){
  setTimeout(()=>c.close(),1500);}catch(e){}
 }
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
-function Card({card,back=false,small=false,selectable=false,disabled=false,onSelect,highlightedStat=null,winningCard=false}) {
+function Card({card,back=false,small=false,selectable=false,disabled=false,onSelect,highlightedStat=null,winningCard=false,artworkOnly=false}) {
+  if(artworkOnly) return <div className="deck-artwork"><img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" /></div>;
   if(back) return <div className={`playing-card card-back ${small?'small':''}`}><div className="back-stars">✦ ✧ ✦</div><b>STAR<br/>CARDS</b><span>INDIAN CINEMA DECK</span></div>;
   return <div className={`playing-card ${small?'small':''} ${selectable?'selectable-card':''} ${winningCard?'card-round-winner':''}`}>
     <div className="card-top"><span>{card.industry}</span><span>{card.id}</span></div>
@@ -245,7 +246,7 @@ export default function App(){
      {onlineError&&<p className="online-alert">{onlineError}</p>}
    </>}
  </main>}
-  {screen==='deck'&&<main className="content"><button className="back" onClick={()=>setScreen('home')}><ArrowLeft size={17}/> Back</button><div className="section-head"><div><div className="eyebrow">THE COLLECTION</div><h2>Deck browser</h2><p>Explore all 52 Indian cinema stars.</p></div><span className="count">{filtered.length} CARDS</span></div><div className="search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search celebrities or industries"/></div><div className="filters">{industries.map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div><div className="deck-grid">{filtered.map(c=><div className="deck-item" key={c.id}><Card card={c}/></div>)}</div></main>}
+  {screen==='deck'&&<main className="content"><button className="back" onClick={()=>setScreen('home')}><ArrowLeft size={17}/> Back</button><div className="section-head"><div><div className="eyebrow">THE COLLECTION</div><h2>Deck browser</h2><p>Explore all 52 Indian cinema stars.</p></div><span className="count">{filtered.length} CARDS</span></div><div className="search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search celebrities or industries"/></div><div className="filters">{industries.map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div><div className="deck-grid">{filtered.map(c=><div className="deck-item" key={c.id}><Card card={c} artworkOnly/></div>)}</div></main>}
  {screen==='game'&&<main className="content game"><div className="game-head"><button className="back" onClick={reset}><ArrowLeft size={17}/> Exit</button><div className="round">ROUND <b>{round}</b></div><button className="reset" onClick={start}><RotateCcw size={16}/> Restart</button></div>
    {winner!==null?<div className="winner-panel"><Trophy size={44}/><div className="eyebrow">MATCH COMPLETE</div><h2>Player {winner+1} wins!</h2><p>All cards have been collected.</p><button className="primary" onClick={start}>PLAY AGAIN</button><button className="secondary" onClick={reset}>HOME</button></div>:<>
    <div className="scoreboard"><div className={turn===0?'current':''}><Users/><span>PLAYER 1</span><b>{hands[0].length}</b><small>cards</small></div><div className="vs">VS</div><div className={turn===1?'current':''}><Users/><span>PLAYER 2</span><b>{hands[1].length}</b><small>cards</small></div></div>
