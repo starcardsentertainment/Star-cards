@@ -217,3 +217,24 @@
   pointer-events:auto;
   -webkit-tap-highlight-color:rgba(255,226,138,.25);
 }
+
+/* Player match history and performance statistics. */
+.history-panel{max-width:760px}
+.history-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:20px 0}
+.history-stat-grid>div{display:grid;gap:5px;padding:14px 10px;border:1px solid #8f65d966;border-radius:12px;background:linear-gradient(145deg,#21143a,#111426);text-align:center}
+.history-stat-grid span{font-size:9px;letter-spacing:1px;color:#aaa6c2}
+.history-stat-grid b{font:800 27px 'Barlow Condensed',sans-serif;color:#f0d8ff}
+.match-history-list{display:grid;gap:11px;margin:18px 0}
+.match-history-card{padding:15px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(135deg,#19152c,#0e1323)}
+.match-history-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.match-history-top>div{display:grid;gap:5px;min-width:0}
+.match-history-date{font-size:11px;color:#aaa6c2}
+.match-history-top strong{font-size:12px;letter-spacing:1px;color:#f3e7ff}
+.history-win,.history-loss{font-size:11px;letter-spacing:1px;white-space:nowrap}
+.history-win{color:#7dffc1}.history-loss{color:#ff9b9b}
+.match-history-metrics{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px;padding-top:11px;border-top:1px solid #ffffff18}
+.match-history-metrics span{display:grid;gap:3px;font-size:10px;color:#aaa6c2}
+.match-history-metrics b{font-size:14px;color:#eee5ff}
+.history-empty,.history-loading{display:grid;justify-items:center;gap:10px;padding:30px 16px;margin:18px 0;border:1px dashed #9874d977;border-radius:14px;color:#cbb9ec;text-align:center}
+.history-empty b{color:#fff}.history-empty span{font-size:12px;color:#aaa6c2;line-height:1.5}
+@media(max-width:440px){.history-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.match-history-metrics{gap:9px}.match-history-metrics span{min-width:28%}}
