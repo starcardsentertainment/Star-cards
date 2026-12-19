@@ -165,38 +165,8 @@ export default function App(){
    const {data:{subscription}}=supabase.auth.onAuthStateChange((event,nextSession)=>{setSession(nextSession);if(event==='PASSWORD_RECOVERY'){setPassword('');setOnlineError('Choose a new password for your account.');setAuthMode('update-password');setScreen('auth');}});
    return ()=>subscription.unsubscribe();
  },[]);
- // Restore this signed-in player's most recent room after a page refresh.
- useEffect(()=>{
-   if(!session?.user?.id || !supabase || room?.id || skipRoomRestoreRef.current) return;
-   let active=true;
-   (async()=>{
-     try{
-       const {data:membership,error:membershipError}=await supabase
-         .from('room_players')
-         .select('room_id,joined_at')
-         .eq('player_id',session.user.id)
-         .order('joined_at',{ascending:false})
-         .limit(1)
-         .maybeSingle();
-       if(membershipError)throw membershipError;
-       if(!active || !membership?.room_id)return;
-       const {data:roomData,error:roomError}=await supabase
-         .from('game_rooms')
-         .select('id,room_code,status,host_id,created_at')
-         .eq('id',membership.room_id)
-         .maybeSingle();
-       if(roomError)throw roomError;
-       if(!active || !roomData || !['waiting','playing','finished'].includes(roomData.status))return;
-       setRoom(roomData);
-       setRoomCode(roomData.room_code||'');
-       setOnlineStatus(roomData.status);
-       setScreen(roomData.status==='playing'||roomData.status==='finished'?'onlineGame':'lobby');
-     }catch(error){
-       if(active)setOnlineError(error.message||'Could not restore your previous game.');
-     }
-   })();
-   return ()=>{active=false;};
- },[session?.user?.id,room?.id]);
+ // Do not automatically reopen an online room after a page refresh.
+ // Refreshing returns the player to the home screen; they can join a room again explicitly.
  useEffect(()=>{
    if(!session || !room?.id || !supabase) return;
    let active=true;
