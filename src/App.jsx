@@ -369,27 +369,19 @@ export default function App(){
       const {data:memberships,error:membershipError}=await supabase.from('room_players').select('room_id').eq('player_id',playerId);
       if(membershipError)throw membershipError;
       const roomIds=[...new Set((memberships||[]).map(row=>row.room_id).filter(Boolean))];
-      if(!roomIds.length){setMatchHistory([]);setMatchStats({matches:0,wins:0,losses:0,winRate:0,roundsPlayed:0,roundsWon:0});return;}
+      if(!roomIds.length){setMatchHistory([]);setMatchStats({matches:0,wins:0,losses:0,winRate:0});return;}
       const {data:gamesData,error:gamesError}=await supabase.from('games').select('id,room_id,status,winner_id,started_at,finished_at,game_rooms(room_code)').in('room_id',roomIds).eq('status','finished').order('finished_at',{ascending:false});
       if(gamesError)throw gamesError;
       const completed=gamesData||[];
-      if(!completed.length){setMatchHistory([]);setMatchStats({matches:0,wins:0,losses:0,winRate:0,roundsPlayed:0,roundsWon:0});return;}
-      const gameIds=completed.map(game=>game.id);
-      const {data:roundsData,error:roundsError}=await supabase.from('game_rounds').select('game_id,round_number,selected_stat,winner_id,round_results').in('game_id',gameIds).order('round_number',{ascending:true});
-      if(roundsError)throw roundsError;
-      const roundsByGame=new Map();
-      (roundsData||[]).forEach(round=>{const list=roundsByGame.get(round.game_id)||[];list.push(round);roundsByGame.set(round.game_id,list);});
-      let totalRounds=0,totalRoundWins=0,wins=0;
+      if(!completed.length){setMatchHistory([]);setMatchStats({matches:0,wins:0,losses:0,winRate:0});return;}
+      let wins=0;
       const history=completed.map(game=>{
-        const rounds=roundsByGame.get(game.id)||[];
-        const roundWins=rounds.filter(round=>round.winner_id===playerId).length;
-        totalRounds+=rounds.length;totalRoundWins+=roundWins;
         const won=game.winner_id===playerId;if(won)wins++;
         const duration=game.finished_at&&game.started_at?Math.max(0,Math.round((new Date(game.finished_at)-new Date(game.started_at))/60000)):null;
-        return {...game,won,roundCount:rounds.length,roundWins,duration,roomCode:game.game_rooms?.room_code||'ROOM'};
+        return {...game,won,duration,roomCode:game.game_rooms?.room_code||'ROOM'};
       });
       setMatchHistory(history);
-      setMatchStats({matches:history.length,wins,losses:history.length-wins,winRate:history.length?Math.round(wins/history.length*100):0,roundsPlayed:totalRounds,roundsWon:totalRoundWins});
+      setMatchStats({matches:history.length,wins,losses:history.length-wins,winRate:history.length?Math.round(wins/history.length*100):0});
     }catch(error){setHistoryError(error.message||'Could not load your match history.');}
     finally{setHistoryBusy(false);}
   };
@@ -415,7 +407,7 @@ export default function App(){
      {onlineError&&<p className="online-alert">{onlineError}</p>}
    </>}
  </main>}
-  {screen==='history'&&<main className="content online-panel history-panel"><button className="back" onClick={()=>setScreen('online')}><ArrowLeft size={17}/> Back</button><div className="eyebrow">PLAYER PROFILE</div><h2>Match history</h2><p>Your completed online matches and performance statistics.</p>{historyBusy?<div className="history-loading">Loading your match history...</div>:historyError?<p className="online-alert">{historyError}</p>:<>{matchStats&&<div className="history-stat-grid"><div><span>MATCHES</span><b>{matchStats.matches}</b></div><div><span>WINS</span><b>{matchStats.wins}</b></div><div><span>LOSSES</span><b>{matchStats.losses}</b></div><div><span>WIN RATE</span><b>{matchStats.winRate}%</b></div><div><span>ROUNDS PLAYED</span><b>{matchStats.roundsPlayed}</b></div><div><span>ROUNDS WON</span><b>{matchStats.roundsWon}</b></div></div>}{matchHistory.length?<div className="match-history-list">{matchHistory.map(game=><article className="match-history-card" key={game.id}><div className="match-history-top"><div><span className="match-history-date">{new Date(game.finished_at||game.started_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</span><strong>ROOM {game.roomCode}</strong></div><b className={game.won?'history-win':'history-loss'}>{game.won?'VICTORY':'DEFEAT'}</b></div><div className="match-history-metrics"><span><b>{game.roundWins}/{game.roundCount}</b> rounds won</span><span><b>{game.roundCount}</b> total rounds</span><span><b>{game.duration===null?'—':game.duration+' min'}</b> duration</span></div></article>)}</div>:<div className="history-empty"><Trophy size={34}/><b>No completed matches yet</b><span>Your online match results will appear here after your first finished game.</span></div>}</>}<p className="disclaimer">Only completed online multiplayer matches are included. Local practice games are not saved to your account.</p><button className="secondary" onClick={loadMatchHistory} disabled={historyBusy}>REFRESH STATISTICS</button></main>}
+  {screen==='history'&&<main className="content online-panel history-panel"><button className="back" onClick={()=>setScreen('online')}><ArrowLeft size={17}/> Back</button><div className="eyebrow">PLAYER PROFILE</div><h2>Match history</h2><p>Your completed online matches and performance statistics.</p>{historyBusy?<div className="history-loading">Loading your match history...</div>:historyError?<p className="online-alert">{historyError}</p>:<>{matchStats&&<div className="history-stat-grid"><div><span>MATCHES</span><b>{matchStats.matches}</b></div><div><span>WINS</span><b>{matchStats.wins}</b></div><div><span>LOSSES</span><b>{matchStats.losses}</b></div><div><span>WIN RATE</span><b>{matchStats.winRate}%</b></div></div>}{matchHistory.length?<div className="match-history-list">{matchHistory.map(game=><article className="match-history-card" key={game.id}><div className="match-history-top"><div><span className="match-history-date">{new Date(game.finished_at||game.started_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</span><strong>ROOM {game.roomCode}</strong></div><b className={game.won?'history-win':'history-loss'}>{game.won?'VICTORY':'DEFEAT'}</b></div><div className="match-history-metrics"><span><b>{game.duration===null?'—':game.duration+' min'}</b> duration</span></div></article>)}</div>:<div className="history-empty"><Trophy size={34}/><b>No completed matches yet</b><span>Your online match results will appear here after your first finished game.</span></div>}</>}<p className="disclaimer">Only completed online multiplayer matches are included. Local practice games are not saved to your account.</p><button className="secondary" onClick={loadMatchHistory} disabled={historyBusy}>REFRESH STATISTICS</button></main>}
   {screen==='deck'&&<main className="content"><button className="back" onClick={()=>setScreen('home')}><ArrowLeft size={17}/> Back</button><div className="section-head"><div><div className="eyebrow">THE COLLECTION</div><h2>Deck browser</h2><p>Explore all 52 Indian cinema stars.</p></div><span className="count">{filtered.length} CARDS</span></div><div className="search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search celebrities or industries"/></div><div className="filters">{industries.map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div><div className="deck-grid">{filtered.map(c=><div className="deck-item" key={c.id}><Card card={c} artworkOnly/></div>)}</div></main>}
  {screen==='game'&&<main className="content game"><div className="game-head"><button className="back" onClick={reset}><ArrowLeft size={17}/> Exit</button><div className="round">ROUND <b>{round}</b></div><button className="reset" onClick={localMode?startLocal:start}><RotateCcw size={16}/> Restart</button></div>
    {winner!==null?<div className="winner-panel"><Trophy size={44}/><div className="eyebrow">MATCH COMPLETE</div><h2>{localMode?(winner===0?'You win!':'Computer wins!'):`Player ${winner+1} wins!`}</h2><p>All cards have been collected.</p><button className="primary" onClick={localMode?startLocal:start}>PLAY AGAIN</button><button className="secondary" onClick={reset}>HOME</button></div>:<>
