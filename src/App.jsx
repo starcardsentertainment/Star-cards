@@ -35,8 +35,10 @@ function playGameSound(type){
    tone(784,start+.39,.52,.10,'triangle');chord([1047,1319],start+.62,.62,.055);
    tone(1568,start+.9,.5,.045,'sine');
   }else if(type==='roundLose'){
-   tone(392,start,.38,.09,'triangle',330);tone(330,start+.24,.42,.085,'sawtooth',247);
-   tone(247,start+.52,.62,.075,'triangle',196);
+   // Deliberately unmistakable loss cue: low, dissonant descending buzzer.
+   tone(220,start,.42,.13,'sawtooth',165);tone(196,start+.28,.48,.12,'sawtooth',130);
+   chord([110,138.6,164.8],start+.62,.72,.065);
+   tone(98,start+1.05,.72,.12,'square',65);
   }else if(type==='victory'){
    tone(392,start,.42,.11,'triangle');tone(523,start+.25,.48,.10,'triangle');
    chord([523,659,784],start+.58,.82,.065);
@@ -48,7 +50,7 @@ function playGameSound(type){
    tone(311,start+.67,.62,.085,'triangle',233);tone(233,start+1.02,.95,.095,'sine',175);
    chord([175,208,262],start+1.38,.95,.045);
   }
-  const duration=type==='victory'?3.0:type==='defeat'?2.65:type==='roundWin'?1.65:type==='roundLose'?1.9:.5;
+  const duration=type==='victory'?3.0:type==='defeat'?2.65:type==='roundWin'?1.65:type==='roundLose'?2.0:.5;
   window.setTimeout(()=>c.close().catch(()=>{}),duration*1000+250);
  }catch(e){}
 }
@@ -123,7 +125,11 @@ export default function App(){
          lastOnlineSoundRef.current={gameId:gameData.id,roundNumber:roundData?.round_number||0};
        }else if(gameData.status!=='finished' && roundData?.round_number && roundData.round_number>lastOnlineSoundRef.current.roundNumber){
          lastOnlineSoundRef.current.roundNumber=roundData.round_number;
-         if(soundEnabled)playGameSound(roundData.winner_id===session?.user?.id?'roundWin':roundData.winner_id?'roundLose':'select');
+         if(soundEnabled){
+           const roundWinnerId=String(roundData.winner_id||'').toLowerCase();
+           const thisPlayerId=String(session?.user?.id||'').toLowerCase();
+           playGameSound(roundWinnerId && roundWinnerId===thisPlayerId?'roundWin':'roundLose');
+         }
        }
        setOnlineGame(gameData);
        setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;const localCard=allCards.find(card=>card.name===c.name);return {...c,id:localCard?.id||c.id,cardCode:localCard?.cardCode,highestMovie:c.highest_movie,portrait:localCard?.portrait,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
