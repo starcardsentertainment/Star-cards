@@ -376,11 +376,11 @@ export const deck = [
     "age": 38,
     "experience": 20,
     "movies": 35,
-    "highestGrossing": 30,
+    "highestGrossing": 50,
     "totalCollection": 180,
     "portrait": "/portraits/parvathy_thiruvothu_a-club.png",
     "cardCode": "A♣",
-    "highestMovie": "Take Off"
+    "highestMovie": "Pradhama Drishtya Kuttakkar"
   },
   {
     "id": "2♣",
