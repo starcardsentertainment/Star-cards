@@ -473,8 +473,8 @@ body{
 /* Per-artwork stat-row targets: vertical positions are detected from each PNG. */
 .artwork-stat-layer{position:relative;width:100%;line-height:0}
 .artwork-stat-layer>img{display:block;width:100%;height:auto;aspect-ratio:1170/1290;object-fit:contain;border-radius:15px}
-.artwork-stat-overlay{position:absolute;inset:0;pointer-events:none}
-.artwork-stat-target{position:absolute;left:48%;width:49%;min-height:0;padding:0;border:1.5px solid rgba(206,155,255,.78);border-radius:9px;background:rgba(112,48,165,.12);box-shadow:inset 0 0 8px rgba(210,145,255,.18),0 0 7px rgba(184,105,255,.28);pointer-events:auto;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:rgba(255,226,138,.35)}
+.artwork-stat-overlay{position:absolute;inset:0;z-index:6;pointer-events:none}
+.artwork-stat-target{position:absolute;z-index:7;left:48%;width:49%;min-height:0;padding:0;border:1.5px solid rgba(206,155,255,.78);border-radius:9px;background:rgba(112,48,165,.12);box-shadow:inset 0 0 8px rgba(210,145,255,.18),0 0 7px rgba(184,105,255,.28);pointer-events:auto;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:rgba(255,226,138,.35)}
 .artwork-stat-target:focus-visible,.artwork-stat-target:active,.artwork-stat-target.is-selected{border:2px solid #ffe28a;background:rgba(255,210,74,.28);box-shadow:inset 0 0 12px rgba(255,226,138,.4),0 0 15px rgba(255,210,74,.8);outline:none}
 .artwork-stat-target:disabled{pointer-events:none;opacity:.25}
 .battle-selecting .battle-player-card.is-active>label{color:#f4dcff;font-weight:900;text-shadow:0 0 12px #b98cff;letter-spacing:1.5px}
