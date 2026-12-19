@@ -66,8 +66,9 @@ function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
    const counts=[];
    for(let y=y0;y<y1;y++){let n=0;for(let x=x0;x<x1;x++){const p=(y*width+x)*4,r=data[p],g=data[p+1],b=data[p+2];if(r>125&&b>125&&g<155&&Math.max(r,b)-g>55)n++;}counts.push({y,n});}
    const threshold=Math.max(12,Math.round((x1-x0)*.025));let bands=[],start=null,last=null;
-   for(const v of counts){if(v.n>=threshold){if(start===null)start=v.y;last=v.y;}else if(start!==null&&v.y-last>12){if(last-start>=8&&last-start<=125)bands.push({top:start/height,height:(last-start+1)/height});start=null;last=null;}}
-   if(start!==null&&last-start>=8)bands.push({top:start/height,height:(last-start+1)/height});
+   // Neon pill borders are only a few pixels thick; do not require an 8px band.
+   for(const v of counts){if(v.n>=threshold){if(start===null)start=v.y;last=v.y;}else if(start!==null&&v.y-last>3){if(last-start>=1&&last-start<=125)bands.push({top:start/height,height:(last-start+1)/height});start=null;last=null;}}
+   if(start!==null&&last-start>=1&&last-start<=125)bands.push({top:start/height,height:(last-start+1)/height});
    bands=bands.filter(b=>b.top>.22&&b.top<.84).sort((a,b)=>a.top-b.top);
    // Each stat pill has two bright horizontal neon edges. Pair those edges;
    // the small gap between consecutive pills is intentionally not paired.
