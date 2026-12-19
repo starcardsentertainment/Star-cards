@@ -100,7 +100,7 @@ export default function App(){
  const lastOnlineSoundRef=useRef({gameId:null,roundNumber:0});
  const lastMatchEndSoundRef=useRef({gameId:null,played:false});
  const loadOnlineGame=async()=>{
-   if(!room?.id || !session?.user?.id) return;
+   if(skipRoomRestoreRef.current || !room?.id || !session?.user?.id) return;
    // Serialize realtime and fallback refreshes so stale responses cannot overwrite newer turns.
    if(onlineRefreshRef.current.running){onlineRefreshRef.current.pending=true;return;}
    onlineRefreshRef.current.running=true;
@@ -116,6 +116,8 @@ export default function App(){
        ]);
        if(handError)throw handError;
        if(roundError)throw roundError;
+       // An in-flight poll must never reopen a game after the player exits.
+       if(skipRoomRestoreRef.current)return;
        // Play one final match-result tone on each player's own device.
        if(gameData.status==='finished' && lastMatchEndSoundRef.current.gameId!==gameData.id){
          lastMatchEndSoundRef.current={gameId:gameData.id,played:true};
