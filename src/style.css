@@ -181,3 +181,39 @@
 .artwork-stat-hitareas{left:48%;top:29.5%;width:49%;height:41%;grid-template-rows:repeat(5,minmax(0,1fr));gap:0}
 .artwork-selected-marker{left:48%;width:49%;height:8.2%}
 .stat-marker-0{top:29.5%}.stat-marker-1{top:37.7%}.stat-marker-2{top:45.9%}.stat-marker-3{top:54.1%}.stat-marker-4{top:62.3%}
+
+
+/* Interactive card layout: artwork and stat controls must occupy separate,
+   unclipped layout regions. The two artwork generations have different designs. */
+.interactive-artwork{
+  aspect-ratio:auto!important;
+  overflow:visible!important;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:100%;
+}
+.interactive-artwork>img{
+  display:block;
+  width:100%;
+  height:auto!important;
+  aspect-ratio:1170/1290;
+  object-fit:contain;
+  border-radius:15px;
+  flex:none;
+}
+.interactive-artwork .artwork-stat-controls{
+  position:relative;
+  z-index:4;
+  width:100%;
+  margin:12px 0 0;
+  pointer-events:auto;
+}
+.interactive-artwork .artwork-stat-control{
+  position:relative;
+  z-index:5;
+  width:100%;
+  min-height:52px;
+  pointer-events:auto;
+  -webkit-tap-highlight-color:rgba(255,226,138,.25);
+}
