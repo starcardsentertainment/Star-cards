@@ -33,6 +33,7 @@ function Card({card,back=false,small=false,selectable=false,disabled=false,onSel
 }
 export default function App(){
  const [screen,setScreen]=useState('home');
+ const [localMode,setLocalMode]=useState(false);
  const [hands,setHands]=useState([[],[]]);
  const [turn,setTurn]=useState(0);
  const [round,setRound]=useState(1);
@@ -146,7 +147,8 @@ export default function App(){
    return ()=>{active=false;window.clearInterval(pollId);supabase.removeChannel(channel);};
  },[session,room?.id]);
  const industries=useMemo(()=>['All',...new Set(allCards.map(c=>c.industry))],[ ]);
- const start=()=>{const s=shuffle(allCards);setHands([s.slice(0,26),s.slice(26)]);setTurn(0);setRound(1);setChosen(null);setWinner(null);setHistory([]);setMessage('Player 1 chooses a stat.');setScreen('game');};
+ const start=()=>{setLocalMode(false);const s=shuffle(allCards);setHands([s.slice(0,26),s.slice(26)]);setTurn(0);setRound(1);setChosen(null);setWinner(null);setHistory([]);setMessage('Player 1 chooses a stat.');setScreen('game');};
+ const startLocal=()=>{setLocalMode(true);const s=shuffle(allCards);setHands([s.slice(0,26),s.slice(26)]);setTurn(0);setRound(1);setChosen(null);setWinner(null);setHistory([]);setMessage('Your turn — choose a statistic.');setScreen('game');};
  const play=(key)=>{
    if(chosen || !hands[0].length || !hands[1].length) return;
    if(soundEnabled)playGameSound('select');
@@ -165,7 +167,8 @@ export default function App(){
    if(next[0].length===0 || next[1].length===0) setWinner(next[0].length===0?1:0);
  };
  const nextRound=()=>{setChosen(null);setTurn(w=>chosen?.tie?w:chosen?.winner??0);setRound(r=>r+1);setMessage(`Player ${(chosen?.tie?turn:chosen?.winner??0)+1} chooses a stat.`);};
- const reset=()=>{setScreen('home');setChosen(null);setWinner(null);};
+ const reset=()=>{setScreen('home');setChosen(null);setWinner(null);setLocalMode(false);};
+ useEffect(()=>{if(screen!=='game'||!localMode||turn!==1||chosen||winner!==null||!hands[0].length||!hands[1].length)return;const timer=window.setTimeout(()=>{const human=hands[0][0],cpu=hands[1][0];const best=stats.map(st=>({key:st.key,score:st.lowerWins?(cpu[st.key]<human[st.key]?1:0):(cpu[st.key]>human[st.key]?1:0)})).sort((a,b)=>b.score-a.score)[0];play(best.key);},850);return()=>window.clearTimeout(timer);},[screen,localMode,turn,chosen,winner,hands]);
  const resendConfirmation=async()=>{
    if(!email.trim()){setOnlineError('Enter your email address first.');return;}
    setOnlineError('');setOnlineBusy(true);
@@ -228,7 +231,7 @@ export default function App(){
  return <div className="app"><header><div className="brand-mark">✦</div><div><div className="brand">STAR CARDS</div><div className="tagline">THE INDIAN CINEMA TRUMP GAME</div></div><button className="icon-btn" onClick={()=>setSoundEnabled(v=>!v)} aria-label={soundEnabled?'Mute sounds':'Enable sounds'} title={soundEnabled?'Mute sounds':'Enable sounds'}>{soundEnabled?'🔊':'🔇'}</button><button className="icon-btn" onClick={()=>setShowRules(v=>!v)} aria-label="How to play"><Info/></button></header>
  {screen==='home'&&<main className="hero">
    <div className="eyebrow"><Sparkles size={15}/> 52 INDIAN CINEMA STARS</div><h1>Choose your star.<br/><em>Own the round.</em></h1><p className="intro">A classic trump-card battle inspired by the energy of Indian cinema. Challenge up to three friends, pick a statistic and collect the deck.</p>
-   <div className="actions"><button className="primary" onClick={()=>{setOnlineError('');setScreen(session?'online':'auth');}}> <Users size={18}/> PLAY ONLINE · UP TO 4</button><button className="secondary" onClick={()=>setScreen('deck')}><Layers size={18}/> BROWSE THE DECK</button><button className="text-btn" onClick={()=>setShowRules(v=>!v)}>How to play <span>↗</span></button></div>
+   <div className="actions"><button className="primary" onClick={()=>{setOnlineError('');setScreen(session?'online':'auth');}}> <Users size={18}/> PLAY ONLINE · UP TO 4</button><button className="secondary" onClick={startLocal}> <Sparkles size={18}/> PLAY LOCALLY · VS COMPUTER</button><button className="secondary" onClick={()=>setScreen('deck')}><Layers size={18}/> BROWSE THE DECK</button><button className="text-btn" onClick={()=>setShowRules(v=>!v)}>How to play <span>↗</span></button></div>
    <div className="hero-cards"><div className="float-card one"><Card card={allCards[5]} small/></div><div className="float-card two"><Card card={allCards[21]} small/></div><div className="hero-orbit">✦</div></div>
    <div className="feature-row"><div><b>52</b><span>CHARACTERS</span></div><div><b>5</b><span>STAT CATEGORIES</span></div><div><b>4</b><span>PLAYERS MAX</span></div></div>
    <p className="disclaimer">Celebrity statistics are estimates for gameplay. Filmography totals and box-office figures can vary by source.</p>
