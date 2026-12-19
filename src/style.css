@@ -244,3 +244,37 @@
 .google-signin:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 18px #0003}
 .google-signin:disabled{opacity:.65;cursor:wait}
 .google-mark{font-family:Arial,sans-serif;font-size:20px;font-weight:900;color:#4285f4;line-height:1}
+
+
+/* Star Cards cinematic page backdrop: layered violet/blue nebula with a quiet star field. */
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,#34205f88 0,transparent 34%),
+    radial-gradient(ellipse at 88% 22%,#123d6380 0,transparent 32%),
+    radial-gradient(ellipse at 50% 100%,#28144766 0,transparent 42%),
+    linear-gradient(145deg,#070914 0%,#0b1020 48%,#090817 100%);
+  background-attachment:fixed;
+}
+.app{position:relative;isolation:isolate}
+.app::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 8% 16%,#ffffffa8 50%,transparent 100%),
+    radial-gradient(1px 1px at 21% 72%,#cbb5ff99 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 37% 31%,#ffffff80 50%,transparent 100%),
+    radial-gradient(1px 1px at 53% 83%,#a9d9ff99 50%,transparent 100%),
+    radial-gradient(1px 1px at 68% 12%,#ffffff99 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 82% 58%,#cbb5ff88 50%,transparent 100%),
+    radial-gradient(1px 1px at 94% 34%,#ffffff88 50%,transparent 100%),
+    radial-gradient(ellipse at 50% 42%,transparent 20%,#05061055 100%);
+  background-size:100% 100%;
+  opacity:.72;
+}
+.app::after{
+  content:"✦";position:fixed;right:5vw;top:24vh;z-index:-1;pointer-events:none;
+  color:#a98cff;opacity:.10;font-size:clamp(90px,18vw,230px);
+  text-shadow:0 0 70px #8e5cff;transform:rotate(12deg);
+}
+@media(max-width:600px){
+  .app::after{right:-18px;top:18vh;font-size:120px;opacity:.075}
+}
