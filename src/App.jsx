@@ -56,31 +56,20 @@ function playGameSound(type){
 }
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
- const [rows,setRows]=useState([]);
- const detectRows=(img)=>{
-  try{
-   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
-   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
-   const {data,width,height}=ctx.getImageData(0,0,canvas.width,canvas.height);
-   const x0=Math.floor(width*.48),x1=Math.floor(width*.995),y0=Math.floor(height*.20),y1=Math.floor(height*.86);
-   const counts=[];
-   for(let y=y0;y<y1;y++){let n=0;for(let x=x0;x<x1;x++){const p=(y*width+x)*4,r=data[p],g=data[p+1],b=data[p+2];if(r>125&&b>125&&g<155&&Math.max(r,b)-g>55)n++;}counts.push({y,n});}
-   const threshold=Math.max(12,Math.round((x1-x0)*.025));let bands=[],start=null,last=null;
-   // Neon pill borders are only a few pixels thick; do not require an 8px band.
-   for(const v of counts){if(v.n>=threshold){if(start===null)start=v.y;last=v.y;}else if(start!==null&&v.y-last>3){if(last-start>=1&&last-start<=125)bands.push({top:start/height,height:(last-start+1)/height});start=null;last=null;}}
-   if(start!==null&&last-start>=1&&last-start<=125)bands.push({top:start/height,height:(last-start+1)/height});
-   bands=bands.filter(b=>b.top>.22&&b.top<.84).sort((a,b)=>a.top-b.top);
-   // Each stat pill has two bright horizontal neon edges. Pair those edges;
-   // the small gap between consecutive pills is intentionally not paired.
-   const paired=[];for(let i=0;i<bands.length;i++){const first=bands[i],next=bands[i+1];if(next){const gap=next.top-(first.top+first.height);if(gap>.012&&gap<.09){paired.push({top:first.top,height:next.top+next.height-first.top});i++;continue;}}}
-   bands=paired.length===5?paired:bands;
-   setRows(bands.length===5?bands:[]);
-  }catch{setRows([]);}
- };
+ // The portrait set uses the same five printed stat bands. Use explicit hit
+ // areas rather than runtime canvas detection: canvas detection could silently
+ // return zero buttons on mobile browsers or images with slightly different glow.
+ const statRows=[
+  {top:31.5,height:7.0},
+  {top:39.0,height:6.8},
+  {top:46.5,height:7.0},
+  {top:54.0,height:7.2},
+  {top:62.0,height:9.0}
+ ];
  return <div className="artwork-stat-layer">
-  <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" onLoad={e=>detectRows(e.currentTarget)} />
+  <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />
   <div role="group" aria-label="Choose one of the five printed card statistics" className="artwork-stat-overlay">
-   {rows.length===5?rows.map((r,i)=><button key={stats[i].key} type="button" disabled={disabled} aria-label={`Choose ${stats[i].label}`} onClick={()=>onSelect?.(stats[i].key)} style={{top:`${r.top*100}%`,height:`${Math.max(r.height*100,4.5)}%`}} className={`artwork-stat-target ${highlightedStat===stats[i].key?'is-selected':''}`} />):null}
+   {statRows.map((r,i)=><button key={stats[i].key} type="button" disabled={disabled} aria-label={`Choose ${stats[i].label}`} onClick={()=>onSelect?.(stats[i].key)} style={{top:`${r.top}%`,height:`${r.height}%`}} className={`artwork-stat-target ${highlightedStat===stats[i].key?'is-selected':''}`} />)}
   </div>
  </div>;
 }
