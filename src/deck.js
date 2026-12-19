@@ -415,14 +415,14 @@ export const deck = [
     "name": "Prosenjit Chatterjee",
     "gender": "Male",
     "industry": "Bengali",
-    "age": 63,
-    "experience": 42,
-    "movies": 300,
-    "highestGrossing": 20,
+    "age": 65,
+    "experience": 58,
+    "movies": 400,
+    "highestGrossing": 29.51,
     "totalCollection": 450,
     "portrait": "/portraits/prosenjit_chatterjee_4-club.png",
     "cardCode": "4♣",
-    "highestMovie": "Jaatishwar"
+    "highestMovie": "Maalik"
   },
   {
     "id": "5♣",
@@ -473,12 +473,12 @@ export const deck = [
     "industry": "Bollywood",
     "age": 44,
     "experience": 19,
-    "movies": 25,
-    "highestGrossing": 918,
-    "totalCollection": 5800,
+    "movies": 22,
+    "highestGrossing": 1948.8,
+    "totalCollection": 5388,
     "portrait": "/portraits/ranbir_kapoor_8-club.png",
     "cardCode": "8♣",
-    "highestMovie": "Animal"
+    "highestMovie": "Ramayana – Part I"
   },
   {
     "id": "9♣",
