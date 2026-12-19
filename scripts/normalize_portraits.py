@@ -45,3 +45,5 @@ def main():
 if __name__ == "__main__":
     from PIL import ImageOps
     main()
+
+# Trigger normalization workflow after it is installed.
