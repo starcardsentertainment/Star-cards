@@ -14,10 +14,43 @@ const fmt = (v) => Number(v).toLocaleString('en-IN');
 const onlineStatKeys = {age:'age',experience_years:'experience',total_movies:'movies',highest_movie_collection:'highestGrossing',total_collection:'totalCollection'};
 const getOnlineStat = (value) => stats.find(stat=>stat.key===value || stat.key===onlineStatKeys[value]);
 function playGameSound(type){
- try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A(),n=c.currentTime;
- const notes=type==='select'?[660,880]:type==='win'?[523,659,784,1047]:[440,349,262];
- notes.forEach((hz,i)=>{const t=n+i*(type==='select'?.075:.13),o=c.createOscillator(),g=c.createGain();o.type=type==='select'?'triangle':'sine';o.frequency.setValueAtTime(hz,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(type==='select'?.075:.045,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+(type==='select'?.13:.32));o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+(type==='select'?.14:.34));});
- setTimeout(()=>c.close(),1500);}catch(e){}
+ try{
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  const c=new A(),start=c.currentTime,master=c.createGain();
+  master.gain.setValueAtTime(.72,start);master.connect(c.destination);
+  const tone=(hz,at,duration,volume=.12,wave='sine',endHz=hz)=>{
+   const o=c.createOscillator(),g=c.createGain();o.type=wave;
+   o.frequency.setValueAtTime(hz,at);if(endHz!==hz)o.frequency.exponentialRampToValueAtTime(Math.max(1,endHz),at+duration);
+   g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(volume,at+.035);
+   g.gain.exponentialRampToValueAtTime(.0001,at+duration);
+   o.connect(g);g.connect(master);o.start(at);o.stop(at+duration+.02);
+  };
+  const chord=(frequencies,at,duration,volume=.045)=>{
+   frequencies.forEach((hz,i)=>tone(hz,at,duration,volume/(i===0?1:1.35),'sine'));
+  };
+  if(type==='select'){
+   tone(660,start,.16,.055,'triangle');tone(880,start+.11,.2,.06,'triangle');
+  }else if(type==='roundWin'){
+   tone(523,start,.34,.09,'triangle');tone(659,start+.19,.38,.085,'triangle');
+   tone(784,start+.39,.52,.10,'triangle');chord([1047,1319],start+.62,.62,.055);
+   tone(1568,start+.9,.5,.045,'sine');
+  }else if(type==='roundLose'){
+   tone(392,start,.38,.09,'triangle',330);tone(330,start+.24,.42,.085,'sawtooth',247);
+   tone(247,start+.52,.62,.075,'triangle',196);
+  }else if(type==='victory'){
+   tone(392,start,.42,.11,'triangle');tone(523,start+.25,.48,.10,'triangle');
+   chord([523,659,784],start+.58,.82,.065);
+   tone(784,start+.83,.72,.105,'triangle');tone(1047,start+1.12,.95,.11,'sine');
+   chord([784,988,1175,1568],start+1.45,1.25,.07);
+   tone(1568,start+1.82,.9,.055,'sine');
+  }else{
+   tone(440,start,.48,.10,'triangle',370);tone(370,start+.32,.55,.09,'sawtooth',311);
+   tone(311,start+.67,.62,.085,'triangle',233);tone(233,start+1.02,.95,.095,'sine',175);
+   chord([175,208,262],start+1.38,.95,.045);
+  }
+  const duration=type==='victory'?3.0:type==='defeat'?2.65:type==='roundWin'?1.65:type==='roundLose'?1.9:.5;
+  window.setTimeout(()=>c.close().catch(()=>{}),duration*1000+250);
+ }catch(e){}
 }
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function Card({card,back=false,small=false,selectable=false,disabled=false,onSelect,highlightedStat=null,winningCard=false,artworkOnly=false}) {
@@ -83,14 +116,14 @@ export default function App(){
        // Play one final match-result tone on each player's own device.
        if(gameData.status==='finished' && lastMatchEndSoundRef.current.gameId!==gameData.id){
          lastMatchEndSoundRef.current={gameId:gameData.id,played:true};
-         if(soundEnabled)playGameSound(gameData.winner_id===session?.user?.id?'win':'lose');
+         if(soundEnabled)playGameSound(gameData.winner_id===session?.user?.id?'victory':'defeat');
        }
        // Play round-result sounds for non-final rounds only.
        if(lastOnlineSoundRef.current.gameId!==gameData.id){
          lastOnlineSoundRef.current={gameId:gameData.id,roundNumber:roundData?.round_number||0};
        }else if(gameData.status!=='finished' && roundData?.round_number && roundData.round_number>lastOnlineSoundRef.current.roundNumber){
          lastOnlineSoundRef.current.roundNumber=roundData.round_number;
-         if(soundEnabled)playGameSound(roundData.winner_id===session?.user?.id?'win':roundData.winner_id?'lose':'select');
+         if(soundEnabled)playGameSound(roundData.winner_id===session?.user?.id?'roundWin':roundData.winner_id?'roundLose':'select');
        }
        setOnlineGame(gameData);
        setOnlineCards((handData||[]).map(row=>{const c=row.celebrity;const localCard=allCards.find(card=>card.name===c.name);return {...c,id:localCard?.id||c.id,cardCode:localCard?.cardCode,highestMovie:c.highest_movie,portrait:localCard?.portrait,experience:c.experience_years,movies:c.total_movies,highestGrossing:c.highest_movie_collection,totalCollection:c.total_collection};}));
@@ -178,7 +211,7 @@ export default function App(){
    setHands(next);
    setHistory(h=>[{round,stat:stat.label,winner:tie?'Tie':`Player ${won+1}`,a:a.name,b:b.name},...h].slice(0,8));
    setMessage(tie?(localMode?'Tie! You keep the cards.':`Tie! Player ${turn+1} keeps the cards.`):(localMode?(won===0?'You win the round!':'Computer wins the round!'):`Player ${won+1} wins the round!`));
-   if(soundEnabled)playGameSound(tie?'select':won===turn?'win':'lose');
+   if(soundEnabled)playGameSound(tie?'select':won===turn?'roundWin':'roundLose');
    if(next[0].length===0 || next[1].length===0) setWinner(next[0].length===0?1:0);
  };
  const nextRound=()=>{setChosen(null);setTurn(w=>chosen?.tie?w:chosen?.winner??0);setRound(r=>r+1);setMessage(localMode?((chosen?.tie?turn:chosen?.winner??0)===0?'Your turn — choose a statistic.':'Computer is choosing a statistic…'):`Player ${(chosen?.tie?turn:chosen?.winner??0)+1} chooses a stat.`);};
