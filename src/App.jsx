@@ -62,6 +62,7 @@ export default function App(){
  const [onlineRoundBusy,setOnlineRoundBusy]=useState(false);
  const onlineRefreshRef=useRef({running:false,pending:false});
  const lastOnlineSoundRef=useRef({gameId:null,roundNumber:0});
+ const lastMatchEndSoundRef=useRef({gameId:null,played:false});
  const loadOnlineGame=async()=>{
    if(!room?.id || !session?.user?.id) return;
    // Serialize realtime and fallback refreshes so stale responses cannot overwrite newer turns.
@@ -79,11 +80,15 @@ export default function App(){
        ]);
        if(handError)throw handError;
        if(roundError)throw roundError;
-       // Play the round-result sound on every player's device when a new result arrives.
-       // The first fetch establishes a baseline, preventing old rounds from sounding on reload.
+       // Play one final match-result tone on each player's own device.
+       if(gameData.status==='finished' && lastMatchEndSoundRef.current.gameId!==gameData.id){
+         lastMatchEndSoundRef.current={gameId:gameData.id,played:true};
+         if(soundEnabled)playGameSound(gameData.winner_id===session?.user?.id?'win':'lose');
+       }
+       // Play round-result sounds for non-final rounds only.
        if(lastOnlineSoundRef.current.gameId!==gameData.id){
          lastOnlineSoundRef.current={gameId:gameData.id,roundNumber:roundData?.round_number||0};
-       }else if(roundData?.round_number && roundData.round_number>lastOnlineSoundRef.current.roundNumber){
+       }else if(gameData.status!=='finished' && roundData?.round_number && roundData.round_number>lastOnlineSoundRef.current.roundNumber){
          lastOnlineSoundRef.current.roundNumber=roundData.round_number;
          if(soundEnabled)playGameSound(roundData.winner_id===session?.user?.id?'win':roundData.winner_id?'lose':'select');
        }
@@ -272,7 +277,7 @@ export default function App(){
  {screen==='lobby'&&<main className="content online-panel"><button className="back" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('online');}}><ArrowLeft size={17}/> Leave room</button><div className="eyebrow">PRIVATE GAME ROOM · 2–4 PLAYERS</div><h2>{onlineStatus==='playing'?'Game started':'Waiting for players'}</h2><div className="room-code-card"><span>SHARE THIS ROOM CODE</span><b>{room?.room_code}</b><button className="secondary" onClick={()=>navigator.clipboard?.writeText(room?.room_code||'')}>COPY CODE</button></div><div className="room-players">{[1,2,3,4].map(seat=>{const player=roomPlayers.find(p=>p.seat_number===seat);return <div key={seat}><Users/><span>PLAYER {seat}</span><b>{player?(player.player_id===session?.user?.id?'You':'Connected'):'Waiting...'}</b></div>;})}</div>{room?.host_id===session?.user?.id&&onlineStatus==='waiting'&&<button className="primary" disabled={onlineBusy||roomPlayers.length<2} onClick={startOnlineGame}>{onlineBusy?'STARTING...':`START MATCH · ${roomPlayers.length}/4`}</button>}{onlineStatus==='waiting'&&<p className="disclaimer">{roomPlayers.length>=2?`${roomPlayers.length} players connected. The host can start the match, or wait for more players.`:`Players connected: ${roomPlayers.length}/4. Invite at least one friend; you can add up to three.`}</p>}{onlineStatus==='playing'&&<p className="online-alert">Game started. Opening your private hand…</p>}{onlineError&&<p className="online-alert">{onlineError}</p>}</main>}
  {screen==='onlineGame'&&<main className="content online-panel online-game-panel">
    <div className="game-head"><button className="back" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('home');}}><ArrowLeft size={17}/> Exit game</button><div className="round">ROUND <b>{onlineGame?.round_number||1}</b></div><span className="live-dot">LIVE</span></div>
-   {onlineGame?.status==='finished'?<div className="winner-panel"><Trophy size={42}/><div className="eyebrow">MATCH COMPLETE</div><h2>{onlineGame.winner_id===session?.user?.id?'You win!':`Player ${roomPlayers.find(p=>p.player_id===onlineGame.winner_id)?.seat_number||''} wins!`}</h2><p>The full deck has been collected.</p><button className="primary" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('home');}}>HOME</button></div>:<>
+   {onlineGame?.status==='finished'?<div className="winner-panel"><Trophy size={42}/><div className="eyebrow">MATCH COMPLETE</div><h2>{onlineGame.winner_id===session?.user?.id?'YOU WON!':'YOU LOST'}</h2><p>{onlineGame.winner_id===session?.user?.id?'Congratulations! You collected the full deck.':`Player ${roomPlayers.find(p=>p.player_id===onlineGame.winner_id)?.seat_number||''} won the match. Better luck next time!`}</p><button className="primary" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('home');}}>HOME</button></div>:<>
      <div className="online-score"><div><span>YOUR CARDS</span><b>{onlineCards.length}</b></div><div><span>PLAYERS IN MATCH</span><b>{roomPlayers.length}/4</b></div></div>
      <div className="online-room-roster">{roomPlayers.map(player=><div className={player.player_id===onlineGame?.current_turn?'is-current':''} key={player.player_id}><span>PLAYER {player.seat_number}{player.player_id===session?.user?.id?' · YOU':''}</span><b>{player.player_id===onlineGame?.current_turn?'CHOOSING NEXT':'IN MATCH'}</b></div>)}</div><div className="turn-banner">{onlineGame?.current_turn===session?.user?.id?'Your turn — choose a statistic.':`Waiting for Player ${roomPlayers.find(p=>p.player_id===onlineGame?.current_turn)?.seat_number||''} to choose a statistic.`}</div>
      {onlineRoundResult&&<div className="round-reveal online-result"><div className="reveal-kicker">LAST ROUND · STAT SELECTED</div><h3>{getOnlineStat(onlineRoundResult.selected_stat)?.label||onlineRoundResult.stat_label||'Selected statistic'}</h3><div className="round-player-results">{(onlineRoundResult.round_results||[]).map(result=>{const isYou=result.player_id===session?.user?.id;const isWinner=result.player_id===onlineRoundResult.winner_id;return <div className={`round-player-result ${isWinner?'round-player-winner':''}`} key={result.player_id}><span>PLAYER {result.seat_number}{isYou?' · YOU':''}</span><strong>{result.card_name}</strong><b>{fmt(result.value)}{getOnlineStat(onlineRoundResult.selected_stat)?.suffix}</b></div>;})}</div><div className="reveal-winner">{onlineRoundResult.winner_id===session?.user?.id?'YOU WON THE ROUND!':`PLAYER ${roomPlayers.find(p=>p.player_id===onlineRoundResult.winner_id)?.seat_number||''} WON THE ROUND!`}</div></div>}
