@@ -96,6 +96,7 @@ export default function App(){
  const [onlineRoundResult,setOnlineRoundResult]=useState(null);
  const [onlineRoundBusy,setOnlineRoundBusy]=useState(false);
  const onlineRefreshRef=useRef({running:false,pending:false});
+ const skipRoomRestoreRef=useRef(false);
  const lastOnlineSoundRef=useRef({gameId:null,roundNumber:0});
  const lastMatchEndSoundRef=useRef({gameId:null,played:false});
  const loadOnlineGame=async()=>{
@@ -160,7 +161,7 @@ export default function App(){
  },[]);
  // Restore this signed-in player's most recent room after a page refresh.
  useEffect(()=>{
-   if(!session?.user?.id || !supabase || room?.id) return;
+   if(!session?.user?.id || !supabase || room?.id || skipRoomRestoreRef.current) return;
    let active=true;
    (async()=>{
      try{
@@ -314,6 +315,7 @@ export default function App(){
    finally{setOnlineBusy(false);}
  };
  const createOnlineRoom=async()=>{
+   skipRoomRestoreRef.current=false;
    setOnlineError('');setRoomPlayers([]);setOnlineGame(null);setOnlineCards([]);setOnlineRoundResult(null);setOnlineBusy(true);
    try{
      const {data,error}=await supabase.rpc('create_game_room');
@@ -325,7 +327,8 @@ export default function App(){
    finally{setOnlineBusy(false);}
  };
  const joinOnlineRoom=async(e)=>{
-   e.preventDefault();setOnlineError('');setRoomPlayers([]);setOnlineGame(null);setOnlineCards([]);setOnlineRoundResult(null);setOnlineBusy(true);
+   e.preventDefault();
+   skipRoomRestoreRef.current=false;setOnlineError('');setRoomPlayers([]);setOnlineGame(null);setOnlineCards([]);setOnlineRoundResult(null);setOnlineBusy(true);
    try{
      const {data,error}=await supabase.rpc('join_game_room',{p_room_code:roomCode.trim().toUpperCase()});
      if(error)throw error;
@@ -358,7 +361,7 @@ export default function App(){
  {screen==='online'&&<main className="content online-panel"><div className="online-heading"><button className="back" onClick={()=>setScreen('home')}><ArrowLeft size={17}/> Home</button><div className="eyebrow">ONLINE MULTIPLAYER</div></div><h2>Ready to play?</h2><p>Signed in as {session?.user?.email}</p><button className="primary" disabled={onlineBusy} onClick={createOnlineRoom}>CREATE A ROOM</button><form className="online-form join-form" onSubmit={joinOnlineRoom}><label>JOIN WITH ROOM CODE</label><input value={roomCode} onChange={e=>setRoomCode(e.target.value.toUpperCase())} placeholder="ENTER 6-CHARACTER CODE" maxLength="6" required/><button className="secondary" disabled={onlineBusy||roomCode.trim().length!==6}>JOIN ROOM</button></form><button className="text-btn" onClick={()=>supabase.auth.signOut()}>Sign out</button>{onlineError&&<p className="online-alert">{onlineError}</p>}</main>}
  {screen==='lobby'&&<main className="content online-panel"><button className="back" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('online');}}><ArrowLeft size={17}/> Leave room</button><div className="eyebrow">PRIVATE GAME ROOM · 2–4 PLAYERS</div><h2>{onlineStatus==='playing'?'Game started':'Waiting for players'}</h2><div className="room-code-card"><span>SHARE THIS ROOM CODE</span><b>{room?.room_code}</b><button className="secondary" onClick={()=>navigator.clipboard?.writeText(room?.room_code||'')}>COPY CODE</button></div><div className="room-players">{[1,2,3,4].map(seat=>{const player=roomPlayers.find(p=>p.seat_number===seat);return <div key={seat}><Users/><span>PLAYER {seat}</span><b>{player?(player.player_id===session?.user?.id?'You':'Connected'):'Waiting...'}</b></div>;})}</div>{room?.host_id===session?.user?.id&&onlineStatus==='waiting'&&<button className="primary" disabled={onlineBusy||roomPlayers.length<2} onClick={startOnlineGame}>{onlineBusy?'STARTING...':`START MATCH · ${roomPlayers.length}/4`}</button>}{onlineStatus==='waiting'&&<p className="disclaimer">{roomPlayers.length>=2?`${roomPlayers.length} players connected. The host can start the match, or wait for more players.`:`Players connected: ${roomPlayers.length}/4. Invite at least one friend; you can add up to three.`}</p>}{onlineStatus==='playing'&&<p className="online-alert">Game started. Opening your private hand…</p>}{onlineError&&<p className="online-alert">{onlineError}</p>}</main>}
  {screen==='onlineGame'&&<main className="content online-panel online-game-panel">
-   <div className="game-head"><button className="back" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('home');}}><ArrowLeft size={17}/> Exit game</button><div className="round">ROUND <b>{onlineGame?.round_number||1}</b></div><span className="live-dot">LIVE</span></div>
+   <div className="game-head"><button className="back" onClick={()=>{skipRoomRestoreRef.current=true;setRoom(null);setRoomPlayers([]);setOnlineGame(null);setOnlineCards([]);setOnlineRoundResult(null);setScreen('home');}}><ArrowLeft size={17}/> Exit game</button><div className="round">ROUND <b>{onlineGame?.round_number||1}</b></div><span className="live-dot">LIVE</span></div>
    {onlineGame?.status==='finished'?<div className="winner-panel"><Trophy size={42}/><div className="eyebrow">MATCH COMPLETE</div><h2>{onlineGame.winner_id===session?.user?.id?'YOU WON!':'YOU LOST'}</h2><p>{onlineGame.winner_id===session?.user?.id?'Congratulations! You collected the full deck.':`Player ${roomPlayers.find(p=>p.player_id===onlineGame.winner_id)?.seat_number||''} won the match. Better luck next time!`}</p><button className="primary" onClick={()=>{setRoom(null);setRoomPlayers([]);setScreen('home');}}>HOME</button></div>:<>
      <div className="online-score"><div><span>YOUR CARDS</span><b>{onlineCards.length}</b></div><div><span>PLAYERS IN MATCH</span><b>{roomPlayers.length}/4</b></div></div>
      <div className="online-room-roster">{roomPlayers.map(player=><div className={player.player_id===onlineGame?.current_turn?'is-current':''} key={player.player_id}><span>PLAYER {player.seat_number}{player.player_id===session?.user?.id?' · YOU':''}</span><b>{player.player_id===onlineGame?.current_turn?'CHOOSING NEXT':'IN MATCH'}</b></div>)}</div><div className="turn-banner">{onlineGame?.current_turn===session?.user?.id?'Your turn — choose a statistic.':`Waiting for Player ${roomPlayers.find(p=>p.player_id===onlineGame?.current_turn)?.seat_number||''} to choose a statistic.`}</div>
