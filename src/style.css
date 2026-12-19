@@ -175,3 +175,10 @@
  .online-active-card{margin:18px 0}
  .online-active-card>label{font-size:11px;line-height:1.5;text-align:center}
 }
+
+
+/* Correct hit areas for the printed stat rows on the current full-card artwork. */
+.deck-artwork{position:relative}
+.artwork-stat-hitareas{left:48%;top:29.5%;width:49%;height:41%;grid-template-rows:repeat(5,minmax(0,1fr));gap:0}
+.artwork-selected-marker{left:48%;width:49%;height:8.2%}
+.stat-marker-0{top:29.5%}.stat-marker-1{top:37.7%}.stat-marker-2{top:45.9%}.stat-marker-3{top:54.1%}.stat-marker-4{top:62.3%}
