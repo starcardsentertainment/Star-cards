@@ -235,11 +235,11 @@ export const deck = [
     "age": 49,
     "experience": 28,
     "movies": 100,
-    "highestGrossing": 58,
+    "highestGrossing": 247,
     "totalCollection": 450,
     "portrait": "/portraits/jisshu_sengupta_4-heart.png",
     "cardCode": "4♥",
-    "highestMovie": "Mardaani"
+    "highestMovie": "Bhooth Bangla"
   },
   {
     "id": "5♥",
