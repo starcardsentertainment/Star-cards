@@ -87,6 +87,10 @@ export default function App(){
  const [username,setUsername]=useState('');
  const [onlineBusy,setOnlineBusy]=useState(false);
  const [onlineError,setOnlineError]=useState('');
+ const [matchHistory,setMatchHistory]=useState([]);
+ const [matchStats,setMatchStats]=useState(null);
+ const [historyBusy,setHistoryBusy]=useState(false);
+ const [historyError,setHistoryError]=useState('');
  const [roomCode,setRoomCode]=useState('');
  const [room,setRoom]=useState(null);
  const [roomPlayers,setRoomPlayers]=useState([]);
@@ -350,7 +354,39 @@ export default function App(){
    }catch(error){setOnlineError(error.message||'Could not start the game.');}
    finally{setOnlineBusy(false);}
  };
- const filtered=allCards.filter(c=>(filter==='All'||c.industry===filter)&&(`${c.name} ${c.industry}`.toLowerCase().includes(search.toLowerCase())));
+   const loadMatchHistory=async()=>{
+    if(!session?.user?.id)return;
+    setHistoryBusy(true);setHistoryError('');setScreen('history');
+    try{
+      const playerId=session.user.id;
+      const {data:memberships,error:membershipError}=await supabase.from('room_players').select('room_id').eq('player_id',playerId);
+      if(membershipError)throw membershipError;
+      const roomIds=[...new Set((memberships||[]).map(row=>row.room_id).filter(Boolean))];
+      if(!roomIds.length){setMatchHistory([]);setMatchStats({matches:0,wins:0,losses:0,winRate:0,roundsPlayed:0,roundsWon:0});return;}
+      const {data:gamesData,error:gamesError}=await supabase.from('games').select('id,room_id,status,winner_id,started_at,finished_at,game_rooms(room_code)').in('room_id',roomIds).eq('status','finished').order('finished_at',{ascending:false});
+      if(gamesError)throw gamesError;
+      const completed=gamesData||[];
+      if(!completed.length){setMatchHistory([]);setMatchStats({matches:0,wins:0,losses:0,winRate:0,roundsPlayed:0,roundsWon:0});return;}
+      const gameIds=completed.map(game=>game.id);
+      const {data:roundsData,error:roundsError}=await supabase.from('game_rounds').select('game_id,round_number,selected_stat,winner_id,round_results').in('game_id',gameIds).order('round_number',{ascending:true});
+      if(roundsError)throw roundsError;
+      const roundsByGame=new Map();
+      (roundsData||[]).forEach(round=>{const list=roundsByGame.get(round.game_id)||[];list.push(round);roundsByGame.set(round.game_id,list);});
+      let totalRounds=0,totalRoundWins=0,wins=0;
+      const history=completed.map(game=>{
+        const rounds=roundsByGame.get(game.id)||[];
+        const roundWins=rounds.filter(round=>round.winner_id===playerId).length;
+        totalRounds+=rounds.length;totalRoundWins+=roundWins;
+        const won=game.winner_id===playerId;if(won)wins++;
+        const duration=game.finished_at&&game.started_at?Math.max(0,Math.round((new Date(game.finished_at)-new Date(game.started_at))/60000)):null;
+        return {...game,won,roundCount:rounds.length,roundWins,duration,roomCode:game.game_rooms?.room_code||'ROOM'};
+      });
+      setMatchHistory(history);
+      setMatchStats({matches:history.length,wins,losses:history.length-wins,winRate:history.length?Math.round(wins/history.length*100):0,roundsPlayed:totalRounds,roundsWon:totalRoundWins});
+    }catch(error){setHistoryError(error.message||'Could not load your match history.');}
+    finally{setHistoryBusy(false);}
+  };
+  const filtered=allCards.filter(c=>(filter==='All'||c.industry===filter)&&(`${c.name} ${c.industry}`.toLowerCase().includes(search.toLowerCase())));
  return <div className="app"><header><div className="brand-mark">✦</div><div><div className="brand">STAR CARDS</div><div className="tagline">THE INDIAN CINEMA TRUMP GAME</div></div><button className="icon-btn" onClick={()=>setSoundEnabled(v=>!v)} aria-label={soundEnabled?'Mute sounds':'Enable sounds'} title={soundEnabled?'Mute sounds':'Enable sounds'}>{soundEnabled?'🔊':'🔇'}</button><button className="icon-btn" onClick={()=>setShowRules(v=>!v)} aria-label="How to play"><Info/></button></header>
  {screen==='home'&&<main className="hero">
    <div className="eyebrow"><Sparkles size={15}/> 52 INDIAN CINEMA STARS</div><h1>Choose your star.<br/><em>Own the round.</em></h1><p className="intro">A classic trump-card battle inspired by the energy of Indian cinema. Challenge up to three friends, pick a statistic and collect the deck.</p>
