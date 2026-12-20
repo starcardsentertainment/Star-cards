@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase, supabaseConfigured } from './lib/supabase.js';
 import { deck as allCards } from './deck.js';
-import { Sparkles, Layers, Trophy, RotateCcw, ArrowLeft, Users, Info, Search } from 'lucide-react';
+import { Sparkles, Layers, Trophy, RotateCcw, ArrowLeft, Users, Info, Search, CalendarDays, Clapperboard, Film, Coins, Star } from 'lucide-react';
 
 const stats = [
   {key:'age', label:'Age', suffix:' yrs', lowerWins:true},
@@ -56,25 +56,26 @@ function playGameSound(type){
 }
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
- // The portrait set uses the same five printed stat bands. Use explicit hit
- // areas rather than runtime canvas detection: canvas detection could silently
- // return zero buttons on mobile browsers or images with slightly different glow.
- const statRows=[
-  {top:31.5,height:7.0},
-  {top:39.0,height:6.8},
-  {top:46.5,height:7.0},
-  {top:54.0,height:7.2},
-  {top:62.0,height:9.0}
+ const rows=[
+  {key:'age',label:'AGE',Icon:CalendarDays,value:fmt(card.age),top:31.1,height:7.6},
+  {key:'experience',label:'EXPERIENCE',Icon:Clapperboard,value:`${card.experience} Years`,top:39.8,height:7.6},
+  {key:'movies',label:'MOVIES',Icon:Film,value:fmt(card.movies),top:48.5,height:7.6},
+  {key:'totalCollection',label:'COLLECTION',Icon:Coins,value:`₹${fmt(card.totalCollection)} Cr`,top:57.2,height:7.6},
+  {key:'highestGrossing',label:'TOP GROSSER',Icon:Star,value:`₹${fmt(card.highestGrossing)} Cr`,detail:card.highestMovie||'',top:65.9,height:9.4}
  ];
  return <div className="artwork-stat-layer">
   <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />
-  <div role="group" aria-label="Choose one of the five printed card statistics" className="artwork-stat-overlay">
-   {statRows.map((r,i)=><button key={stats[i].key} type="button" disabled={disabled} aria-label={`Choose ${stats[i].label}`} onClick={()=>onSelect?.(stats[i].key)} style={{top:`${r.top}%`,height:`${r.height}%`}} className={`artwork-stat-target ${highlightedStat===stats[i].key?'is-selected':''}`} />)}
+  <div role="group" aria-label="Choose one of the five card statistics" className="artwork-stat-overlay">
+   {rows.map((row)=><button key={row.key} type="button" disabled={disabled||!onSelect} aria-label={`Choose ${row.label}: ${row.value}`} onClick={()=>onSelect?.(row.key)} style={{top:`${row.top}%`,height:`${row.height}%`}} className={`artwork-stat-target ${highlightedStat===row.key?'is-selected':''}`}>
+    <row.Icon className="artwork-stat-icon" aria-hidden="true"/>
+    <span className="artwork-stat-label">{row.label}</span>
+    <span className="artwork-stat-value">{row.value}{row.detail&&<small>{row.detail}</small>}</span>
+   </button>)}
   </div>
  </div>;
 }
 function Card({card,back=false,small=false,selectable=false,disabled=false,onSelect,highlightedStat=null,winningCard=false,artworkOnly=false}) {
-  if(artworkOnly) return <div className={`deck-artwork ${highlightedStat?'has-selected-stat':''} ${winningCard?'artwork-round-winner':''}`}><img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />{highlightedStat&&<span aria-hidden="true" className={`artwork-selected-marker stat-marker-${stats.findIndex(s=>s.key===highlightedStat)}`} />}</div>;
+  if(artworkOnly) return <div className={`deck-artwork ${highlightedStat?'has-selected-stat':''} ${winningCard?'artwork-round-winner':''}`}><ArtworkStatButtons card={card} disabled={true} highlightedStat={highlightedStat}/></div>;
   if(selectable && card?.portrait) return <div className={`deck-artwork interactive-artwork ${highlightedStat?'has-selected-stat':''} ${winningCard?'artwork-round-winner':''}`} style={{position:'relative',width:'100%'}}>
     <ArtworkStatButtons card={card} disabled={disabled} onSelect={onSelect} highlightedStat={highlightedStat}/>
   </div>;
