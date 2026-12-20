@@ -395,7 +395,7 @@ body{
   inset:0;
   z-index:0;
   pointer-events:none;
-  background-image:linear-gradient(rgba(5,4,20,.18),rgba(5,4,20,.30)),url("/images/star-cards-nebula-bg.svg");
+  background-image:linear-gradient(rgba(5,4,20,.18),rgba(5,4,20,.30)),url("/images/star-cards-nebula-bg.webp");
   background-size:cover;
   background-position:center center;
   background-repeat:no-repeat;
