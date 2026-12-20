@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase, supabaseConfigured } from './lib/supabase.js';
 import { deck as allCards } from './deck.js';
-import { Sparkles, Layers, Trophy, RotateCcw, ArrowLeft, Users, Info, Search, CalendarDays, Clapperboard, Film, Coins, Star } from 'lucide-react';
+import { Sparkles, Layers, Trophy, RotateCcw, ArrowLeft, Users, Info, Search } from 'lucide-react';
 
 const stats = [
   {key:'age', label:'Age', suffix:' yrs', lowerWins:true},
@@ -57,20 +57,16 @@ function playGameSound(type){
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
  const rows=[
-  {key:'age',label:'AGE',Icon:CalendarDays,value:fmt(card.age),top:31.1,height:7.6},
-  {key:'experience',label:'EXPERIENCE',Icon:Clapperboard,value:`${card.experience} Years`,top:39.8,height:7.6},
-  {key:'movies',label:'MOVIES',Icon:Film,value:fmt(card.movies),top:48.5,height:7.6},
-  {key:'totalCollection',label:'COLLECTION',Icon:Coins,value:`₹${fmt(card.totalCollection)} Cr`,top:57.2,height:7.6},
-  {key:'highestGrossing',label:'TOP GROSSER',Icon:Star,value:`₹${fmt(card.highestGrossing)} Cr`,detail:card.highestMovie||'',top:65.9,height:9.4}
+  {key:'age',label:'Age',top:31.0,height:7.7},
+  {key:'experience',label:'Experience',top:39.8,height:7.7},
+  {key:'movies',label:'Movies',top:48.5,height:7.7},
+  {key:'totalCollection',label:'Collection',top:57.2,height:7.7},
+  {key:'highestGrossing',label:'Top grosser',top:65.9,height:9.5}
  ];
  return <div className="artwork-stat-layer">
   <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />
   <div role="group" aria-label="Choose one of the five card statistics" className="artwork-stat-overlay">
-   {rows.map((row)=><button key={row.key} type="button" disabled={disabled||!onSelect} aria-label={`Choose ${row.label}: ${row.value}`} onClick={()=>onSelect?.(row.key)} style={{top:`${row.top}%`,height:`${row.height}%`}} className={`artwork-stat-target ${highlightedStat===row.key?'is-selected':''}`}>
-    <row.Icon className="artwork-stat-icon" aria-hidden="true"/>
-    <span className="artwork-stat-label">{row.label}</span>
-    <span className="artwork-stat-value">{row.value}{row.detail&&<small>{row.detail}</small>}</span>
-   </button>)}
+   {rows.map(row=><button key={row.key} type="button" disabled={disabled||!onSelect} aria-label={`Choose ${row.label}: ${fmt(card[row.key])}`} onClick={()=>onSelect?.(row.key)} style={{top:`${row.top}%`,height:`${row.height}%`}} className={`artwork-stat-target ${highlightedStat===row.key?'is-selected':''}`} />)}
   </div>
  </div>;
 }
