@@ -493,12 +493,6 @@ body{
 .artwork-stat-target:focus-visible,.artwork-stat-target.is-selected{outline:none;border-color:#ffe28a;box-shadow:inset 0 0 16px rgba(255,226,138,.3),0 0 0 2px rgba(255,226,138,.55),0 0 18px rgba(255,210,74,.9)}
 .artwork-stat-target.is-selected{background:linear-gradient(105deg,rgba(65,28,4,.99),rgba(31,9,31,.99))}
 .artwork-stat-target:disabled{cursor:default}
-/* Yash K♠ artwork: align game hit areas to the printed stat panels in this card's own artwork. Keep the image itself unobscured. */
-.yash-card-stat-layer .artwork-stat-target{left:58.2%;width:40.2%;padding:0;background:transparent!important;border:2px solid transparent;outline:0;box-shadow:none!important;clip-path:none;color:transparent;text-shadow:none;}
-.yash-card-stat-layer .artwork-stat-target::before,.yash-card-stat-layer .artwork-stat-target::after{display:none!important;content:none!important;}
-.yash-card-stat-layer .artwork-stat-target>*{opacity:0;}
-.yash-card-stat-layer .artwork-stat-target:focus-visible,.yash-card-stat-layer .artwork-stat-target.is-selected{border:2px solid #ffe28a;background:#ffe28a22!important;box-shadow:0 0 14px #ffd64f99!important;}
-.yash-card-stat-layer .artwork-stat-target:focus-visible>*,.yash-card-stat-layer .artwork-stat-target.is-selected>*{opacity:0;}
 
 .artwork-stat-target.is-top-grosser{padding-top:.3%;padding-bottom:.3%}
 .battle-selecting .battle-player-card.is-active>label{color:#f4dcff;font-weight:900;text-shadow:0 0 12px #b98cff;letter-spacing:1.5px}
