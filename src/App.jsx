@@ -57,11 +57,11 @@ function playGameSound(type){
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
  const rows=[
-  {key:'age',label:'AGE',icon:'▦',value:fmt(card.age),top:30.6,height:8.6},
-  {key:'experience',label:'EXPERIENCE',icon:'▣',value:`${fmt(card.experience)} Years`,top:39.3,height:8.6},
-  {key:'movies',label:'MOVIES',icon:'▰',value:fmt(card.movies),top:48.0,height:8.6},
-  {key:'totalCollection',label:'COLLECTION',icon:'◉',value:`₹${fmt(card.totalCollection)} Cr`,top:56.7,height:8.6},
-  {key:'highestGrossing',label:'TOP GROSSER',icon:'▧',value:`₹${fmt(card.highestGrossing)} Cr`,detail:card.highestMovie||'Title pending',top:65.4,height:10.4}
+  {key:'age',label:'AGE',icon:'▦',value:fmt(card.age),top:29.2,height:9.3},
+  {key:'experience',label:'EXPERIENCE',icon:'▣',value:`${fmt(card.experience)} Years`,top:38.4,height:9.3},
+  {key:'movies',label:'MOVIES',icon:'▰',value:fmt(card.movies),top:47.6,height:9.3},
+  {key:'totalCollection',label:'COLLECTION',icon:'◉',value:`₹${fmt(card.totalCollection)} Cr`,top:56.8,height:9.3},
+  {key:'highestGrossing',label:'TOP GROSSER',icon:'▧',value:`₹${fmt(card.highestGrossing)} Cr`,detail:card.highestMovie||'Title pending',top:66.0,height:11.0}
  ];
  return <div className="artwork-stat-layer">
   <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />
