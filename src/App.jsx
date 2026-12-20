@@ -411,6 +411,7 @@ export default function App(){
      const {data,error}=await supabase.rpc('join_game_room',{p_room_code:roomCode.trim().toUpperCase()});
      if(error)throw error;
      const joined=Array.isArray(data)?data[0]:data;
+     window.localStorage.removeItem('star-cards-exited-room:'+session.user.id+':'+joined.room_id);
      setRoom({id:joined.room_id,room_code:joined.room_code,status:'waiting'});
      setScreen('lobby');
    }catch(error){setOnlineError(error.message||'Could not join room.');}
