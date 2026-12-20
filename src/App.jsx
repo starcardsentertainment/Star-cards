@@ -90,17 +90,34 @@ function Card({card,back=false,small=false,selectable=false,disabled=false,onSel
   </div>;
 }
 export default function App(){
- const [screen,setScreen]=useState('home');
- const [localMode,setLocalMode]=useState(false);
- const [hands,setHands]=useState([[],[]]);
- const [turn,setTurn]=useState(0);
- const [round,setRound]=useState(1);
- const [chosen,setChosen]=useState(null);
- const [message,setMessage]=useState('');
- const [winner,setWinner]=useState(null);
- const [history,setHistory]=useState([]);
+ const [restoredLocalGame]=useState(()=>{
+   try{
+     const raw=window.localStorage.getItem('star-cards-local-game');
+     if(!raw)return null;
+     const saved=JSON.parse(raw);
+     return saved?.version===1 && Array.isArray(saved.hands) && saved.hands.length===2 && saved.hands.every(hand=>Array.isArray(hand)) ? saved : null;
+   }catch{return null;}
+ });
+ const [screen,setScreen]=useState(restoredLocalGame?'game':'home');
+ const [localMode,setLocalMode]=useState(!!restoredLocalGame);
+ const [hands,setHands]=useState(()=>restoredLocalGame?.hands||[[],[]]);
+ const [turn,setTurn]=useState(()=>restoredLocalGame?.turn??0);
+ const [round,setRound]=useState(()=>restoredLocalGame?.round??1);
+ const [chosen,setChosen]=useState(()=>restoredLocalGame?.chosen??null);
+ const [message,setMessage]=useState(()=>restoredLocalGame?.message||'');
+ const [winner,setWinner]=useState(()=>restoredLocalGame?.winner??null);
+ const [history,setHistory]=useState(()=>restoredLocalGame?.history||[]);
  const [filter,setFilter]=useState('All');
  const [search,setSearch]=useState('');
+ useEffect(()=>{
+   try{
+     if(screen==='game' && localMode){
+       window.localStorage.setItem('star-cards-local-game',JSON.stringify({version:1,hands,turn,round,chosen,message,winner,history}));
+     }else if(screen==='home'){
+       window.localStorage.removeItem('star-cards-local-game');
+     }
+   }catch{/* Resume support is optional when browser storage is unavailable. */}
+ },[screen,localMode,hands,turn,round,chosen,message,winner,history]);
  const [showRules,setShowRules]=useState(false);
  const [soundEnabled,setSoundEnabled]=useState(()=>{
    try{return window.localStorage.getItem('star-cards-sound-enabled')!=='false';}
