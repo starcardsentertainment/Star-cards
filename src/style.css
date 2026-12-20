@@ -472,7 +472,7 @@ body{
 
 /* Per-artwork stat-row targets: vertical positions are detected from each PNG. */
 .artwork-stat-layer{position:relative;width:100%;line-height:0}
-.artwork-stat-layer>img{display:block;width:100%;height:auto;aspect-ratio:1170/1290;object-fit:fill;border-radius:15px}
+.artwork-stat-layer>img{display:block;width:100%;height:auto;aspect-ratio:1170/1290;object-fit:contain;border-radius:15px}
 .artwork-stat-overlay{position:absolute;inset:0;z-index:6;pointer-events:none}
 .artwork-stat-target{position:absolute;z-index:7;left:48.5%;width:49%;min-height:0;margin:0;padding:0;border:2px solid transparent;border-radius:9px 12px 12px 9px;background:transparent;box-shadow:none;pointer-events:auto;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:rgba(255,226,138,.22)}
 .artwork-stat-target:focus-visible{border-color:#ffe28a;background:rgba(255,226,138,.10);box-shadow:0 0 0 2px rgba(255,226,138,.38),0 0 14px rgba(255,210,74,.65);outline:none}
