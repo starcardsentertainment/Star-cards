@@ -56,15 +56,14 @@ function playGameSound(type){
 }
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
- const yashCard = card.cardCode === 'K♠' || card.name === 'Yash';
  const rows=[
-  {key:'age',label:'AGE',icon:'▦',value:fmt(card.age),top:yashCard?31.4:28.2,height:yashCard?7.4:10.2},
-  {key:'experience',label:'EXPERIENCE',icon:'▣',value:`${fmt(card.experience)} Years`,top:yashCard?39.3:37.5,height:yashCard?7.4:10.2},
-  {key:'movies',label:'MOVIES',icon:'▰',value:fmt(card.movies),top:yashCard?47.2:46.8,height:yashCard?7.4:10.2},
-  {key:'totalCollection',label:'COLLECTION',icon:'◉',value:`₹${fmt(card.totalCollection)} Cr`,top:yashCard?55.1:56.1,height:yashCard?7.7:10.2},
-  {key:'highestGrossing',label:'TOP GROSSER',icon:'▧',value:`₹${fmt(card.highestGrossing)} Cr`,detail:card.highestMovie||'Title pending',top:yashCard?63.5:65.4,height:yashCard?9.0:11.8}
+  {key:'age',label:'AGE',icon:'▦',value:fmt(card.age),top:28.2,height:10.2},
+  {key:'experience',label:'EXPERIENCE',icon:'▣',value:`${fmt(card.experience)} Years`,top:37.5,height:10.2},
+  {key:'movies',label:'MOVIES',icon:'▰',value:fmt(card.movies),top:46.8,height:10.2},
+  {key:'totalCollection',label:'COLLECTION',icon:'◉',value:`₹${fmt(card.totalCollection)} Cr`,top:56.1,height:10.2},
+  {key:'highestGrossing',label:'TOP GROSSER',icon:'▧',value:`₹${fmt(card.highestGrossing)} Cr`,detail:card.highestMovie||'Title pending',top:65.4,height:11.8}
  ];
- return <div className={`artwork-stat-layer ${yashCard?'yash-card-stat-layer':''}`}>
+ return <div className="artwork-stat-layer">
   <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />
   <div role="group" aria-label="Choose one of the five card statistics" className="artwork-stat-overlay">
    {rows.map(row=><button key={row.key} type="button" disabled={disabled||!onSelect} aria-label={`Choose ${row.label}: ${row.value}${row.detail?`, ${row.detail}`:''}`} onClick={()=>onSelect?.(row.key)} style={{top:`${row.top}%`,height:`${row.height}%`}} className={`artwork-stat-target ${row.key==='highestGrossing'?'is-top-grosser':''} ${highlightedStat===row.key?'is-selected':''}`}>
