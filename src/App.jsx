@@ -102,7 +102,14 @@ export default function App(){
  const [filter,setFilter]=useState('All');
  const [search,setSearch]=useState('');
  const [showRules,setShowRules]=useState(false);
- const [soundEnabled,setSoundEnabled]=useState(true);
+ const [soundEnabled,setSoundEnabled]=useState(()=>{
+   try{return window.localStorage.getItem('star-cards-sound-enabled')!=='false';}
+   catch{return true;}
+ });
+ useEffect(()=>{
+   try{window.localStorage.setItem('star-cards-sound-enabled',String(soundEnabled));}
+   catch{/* Sound preference persistence is optional when storage is unavailable. */}
+ },[soundEnabled]);
  const [session,setSession]=useState(null);
  const [authMode,setAuthMode]=useState('signin');
  const [email,setEmail]=useState('');
