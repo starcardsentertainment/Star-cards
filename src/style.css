@@ -492,3 +492,9 @@ body{
 .battle-selecting .battle-player-card.is-active .deck-artwork{transform:scale(1.015);transform-origin:top center;box-shadow:0 0 0 3px #c69cff,0 12px 32px #000b,0 0 30px #a66cff77}
 .online-active-card>label{color:#f4dcff;font-weight:900;text-shadow:0 0 12px #b98cff}
 .online-active-card .deck-artwork{transform:scale(1.015);transform-origin:top center;box-shadow:0 0 0 3px #c69cff,0 12px 32px #000b,0 0 30px #a66cff77}
+
+/* Round-result cards: remove the gold collector frame beneath comparison artwork. */
+.clean-battle-artwork{border:0!important;padding:0!important;background:transparent!important;box-shadow:0 10px 28px #0007!important;transition:none!important;transform:none!important}
+.clean-battle-artwork::after{display:none!important;content:none!important}
+.clean-battle-artwork>img{display:block;border:0!important;border-radius:13px;box-shadow:none!important}
+.clean-battle-artwork.artwork-round-winner{border:0!important;box-shadow:0 10px 28px #0007,0 0 0 2px #79f5b755,0 0 18px #52efa455!important;animation:none!important;filter:none!important}
