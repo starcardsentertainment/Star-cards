@@ -57,16 +57,20 @@ function playGameSound(type){
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function ArtworkStatButtons({card,disabled,onSelect,highlightedStat}) {
  const rows=[
-  {key:'age',label:'Age',top:31.0,height:7.7},
-  {key:'experience',label:'Experience',top:39.8,height:7.7},
-  {key:'movies',label:'Movies',top:48.5,height:7.7},
-  {key:'totalCollection',label:'Collection',top:57.2,height:7.7},
-  {key:'highestGrossing',label:'Top grosser',top:65.9,height:9.5}
+  {key:'age',label:'AGE',icon:'▦',value:fmt(card.age),top:30.0,height:7.8},
+  {key:'experience',label:'EXPERIENCE',icon:'▣',value:`${fmt(card.experience)} Years`,top:38.8,height:7.8},
+  {key:'movies',label:'MOVIES',icon:'▰',value:fmt(card.movies),top:47.3,height:7.8},
+  {key:'totalCollection',label:'COLLECTION',icon:'◉',value:`₹${fmt(card.totalCollection)} Cr`,top:56.0,height:7.8},
+  {key:'highestGrossing',label:'TOP GROSSER',icon:'▧',value:`₹${fmt(card.highestGrossing)} Cr`,detail:card.highestMovie||'Title pending',top:64.8,height:9.2}
  ];
  return <div className="artwork-stat-layer">
   <img src={card.portrait} alt={`${card.name} ${card.cardCode||card.id} Star Cards artwork`} loading="lazy" />
   <div role="group" aria-label="Choose one of the five card statistics" className="artwork-stat-overlay">
-   {rows.map(row=><button key={row.key} type="button" disabled={disabled||!onSelect} aria-label={`Choose ${row.label}: ${fmt(card[row.key])}`} onClick={()=>onSelect?.(row.key)} style={{top:`${row.top}%`,height:`${row.height}%`}} className={`artwork-stat-target ${highlightedStat===row.key?'is-selected':''}`} />)}
+   {rows.map(row=><button key={row.key} type="button" disabled={disabled||!onSelect} aria-label={`Choose ${row.label}: ${row.value}${row.detail?`, ${row.detail}`:''}`} onClick={()=>onSelect?.(row.key)} style={{top:`${row.top}%`,height:`${row.height}%`}} className={`artwork-stat-target ${row.key==='highestGrossing'?'is-top-grosser':''} ${highlightedStat===row.key?'is-selected':''}`}>
+    <span className="artwork-stat-icon" aria-hidden="true">{row.icon}</span>
+    <span className="artwork-stat-label">{row.label}</span>
+    <span className="artwork-stat-value-wrap"><strong className="artwork-stat-value">{row.value}</strong>{row.detail&&<em className="artwork-stat-detail">({row.detail})</em>}</span>
+   </button>)}
   </div>
  </div>;
 }
