@@ -588,12 +588,12 @@ body{
 }
 
 
-/* Two-card cinematic preview in the featured Star Cards tile. */
-.star-card-showcase{min-height:230px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;padding:18px 10px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#8b4be955 0%,transparent 58%),linear-gradient(145deg,#211344,#0b1832)}
-.star-card-showcase .showcase-card{position:relative;z-index:1;width:43%;max-width:190px;padding:5px 5px 9px;border:1px solid #c6a4ff;border-radius:12px;background:linear-gradient(145deg,#29203f,#11172c);box-shadow:0 12px 24px #0009,0 0 14px #9a60ff55;overflow:hidden}
+/* Two-card cinematic preview: lifted slightly, with clearer spacing and less overlap. */
+.star-card-showcase{min-height:250px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;padding:8px 16px 18px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#8b4be955 0%,transparent 58%),linear-gradient(145deg,#211344,#0b1832)}
+.star-card-showcase .showcase-card{position:relative;z-index:1;width:40%;max-width:180px;padding:5px 5px 9px;border:1px solid #c6a4ff;border-radius:12px;background:linear-gradient(145deg,#29203f,#11172c);box-shadow:0 12px 24px #0009,0 0 14px #9a60ff55;overflow:hidden}
 .star-card-showcase .showcase-card img{display:block;width:100%;aspect-ratio:1170/1290;object-fit:cover;border-radius:7px}
 .star-card-showcase .showcase-card span{display:block;padding:7px 1px 0;color:#fff0c7;font-size:clamp(8px,1.4vw,11px);font-weight:900;letter-spacing:.5px;text-align:center;white-space:nowrap}
-.star-card-showcase .showcase-card-left{transform:rotate(-8deg) translate(8px,7px)}
-.star-card-showcase .showcase-card-right{transform:rotate(8deg) translate(-8px,-4px)}
-.star-card-showcase .showcase-sparkle{position:absolute;z-index:2;top:13%;left:49%;color:#f1d9ff;font-size:24px;text-shadow:0 0 16px #d69cff;pointer-events:none}
-@media(max-width:640px){.star-card-showcase{min-height:180px;padding:12px 8px}.star-card-showcase .showcase-card{width:42%;max-width:165px;border-radius:10px}.star-card-showcase .showcase-card span{font-size:8px}}
+.star-card-showcase .showcase-card-left{transform:rotate(-6deg) translate(2px,-7px)}
+.star-card-showcase .showcase-card-right{transform:rotate(6deg) translate(-2px,-7px)}
+.star-card-showcase .showcase-sparkle{position:absolute;z-index:2;top:10%;left:49%;color:#f1d9ff;font-size:24px;text-shadow:0 0 16px #d69cff;pointer-events:none}
+@media(max-width:640px){.star-card-showcase{min-height:195px;gap:8px;padding:5px 12px 14px}.star-card-showcase .showcase-card{width:40%;max-width:155px;border-radius:10px}.star-card-showcase .showcase-card span{font-size:8px}}
