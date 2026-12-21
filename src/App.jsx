@@ -482,7 +482,11 @@ export default function App(){
    </section>
    <section className="game-selection-grid" aria-label="Choose a game">
      <article className="game-selection-card featured-game-card">
-       <div className="game-card-art star-trump-art" aria-hidden="true"><span>✦</span><b>STAR<br/>CARDS</b><small>INDIAN CINEMA DECK</small></div>
+       <div className="game-card-art star-trump-art star-card-showcase" aria-label="Two sample Star Cards celebrity cards">
+         <div className="showcase-card showcase-card-left"><img src="/portraits/allu_arjun_6-diamond.png" alt="Allu Arjun Star Card"/><span>ALLU ARJUN</span></div>
+         <div className="showcase-card showcase-card-right"><img src="/portraits/mahesh_babu_9-heart.png" alt="Mahesh Babu Star Card"/><span>MAHESH BABU</span></div>
+         <div className="showcase-sparkle" aria-hidden="true">✦</div>
+       </div>
        <div className="game-card-copy"><div className="game-card-kicker">THE ORIGINAL GAME · 52 STARS</div><h2>Star Cards</h2><p>Choose a statistic, challenge your opponents and collect the deck.</p>
          <div className="game-card-actions"><button className="primary" onClick={()=>{setOnlineError('');setScreen(session?'online':'auth');}}><Users size={17}/> PLAY ONLINE</button><button className="secondary" onClick={startLocal}><Sparkles size={17}/> PLAY LOCALLY</button><button className="game-card-link" onClick={()=>setScreen('deck')}><Layers size={16}/> Browse the deck</button></div>
        </div>
