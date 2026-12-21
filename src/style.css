@@ -536,3 +536,53 @@ body{
   transform:none!important;
 }
 .battle .clean-battle-artwork.artwork-round-winner{box-shadow:none!important}
+
+
+/* Home-screen game selection hub. Kept separate from gameplay and room styles. */
+.home-hub{width:min(1120px,100%);margin:0 auto;padding:30px 20px 48px}
+.home-hub-intro{text-align:center;max-width:720px;margin:0 auto 28px}
+.home-hub-intro .eyebrow{justify-content:center}
+.home-hub-intro h1{margin:12px 0;font-size:clamp(38px,7vw,68px);line-height:.98;letter-spacing:-1.5px}
+.home-hub-intro h1 em{color:#c9a4ff;font-style:normal;text-shadow:0 0 24px #8f54d866}
+.home-hub-intro .intro{margin:14px auto 0;color:#c5c0d9;max-width:520px}
+.game-selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.game-selection-card{min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid #9b7bd655;border-radius:18px;background:linear-gradient(145deg,rgba(27,25,54,.96),rgba(10,17,35,.96));box-shadow:0 12px 32px #0005}
+.featured-game-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(190px,.85fr) minmax(0,1.15fr);border-color:#b88bff99;background:linear-gradient(125deg,rgba(45,28,79,.98),rgba(12,23,48,.98))}
+.game-card-art{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;position:relative;isolation:isolate;overflow:hidden}
+.game-card-art::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.9}
+.star-trump-art::before{background:radial-gradient(circle at 50% 35%,#a46cff88,transparent 48%),linear-gradient(145deg,#211344,#0b1832)}
+.movie-quiz-art::before{background:radial-gradient(circle at 50% 35%,#e47c4c66,transparent 50%),linear-gradient(145deg,#3b1b36,#111a31)}
+.memory-art::before{background:radial-gradient(circle at 50% 35%,#3f9edb66,transparent 50%),linear-gradient(145deg,#142b4a,#171538)}
+.cinema-quiz-art::before{background:radial-gradient(circle at 50% 35%,#e5b64e66,transparent 50%),linear-gradient(145deg,#382b19,#17162f)}
+.who-art::before{background:radial-gradient(circle at 50% 35%,#a56bdf66,transparent 50%),linear-gradient(145deg,#2b1747,#111a31)}
+.game-card-art>span{font-size:42px;line-height:1;filter:drop-shadow(0 0 12px #b68aff88)}
+.game-card-art>b{font:900 clamp(22px,4vw,34px)/.95 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 3px 10px #000}
+.game-card-art>small{font-size:9px;letter-spacing:2px;color:#e0d4ff}
+.game-card-copy{padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.game-card-kicker{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#c5a5ff}
+.game-card-copy h2{margin:0;color:#fff;font-size:clamp(20px,3vw,27px)}
+.game-card-copy p{margin:0 0 8px;color:#bcb8d0;font-size:13px;line-height:1.55}
+.game-card-actions{display:flex;flex-wrap:wrap;gap:9px;width:100%;margin-top:4px}
+.game-card-actions .primary,.game-card-actions .secondary{width:auto;min-height:42px;padding:10px 13px;font-size:10px}
+.game-card-link{display:inline-flex;align-items:center;gap:7px;padding:8px 2px;border:0;background:transparent;color:#d4bdff;font-size:11px;font-weight:800;cursor:pointer}
+.coming-soon-label{display:inline-flex;align-items:center;margin-top:auto;padding:7px 10px;border:1px solid #8e78bb88;border-radius:999px;background:#30234b;color:#d8c5ff;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.home-hub-footer{margin-top:22px}
+.home-hub-footer .feature-row{margin:0 auto 12px}
+.home-utility-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px 0}
+.home-hub-footer .disclaimer{text-align:center}
+@media(max-width:640px){
+ .home-hub{padding:24px 14px 36px}
+ .home-hub-intro{margin-bottom:20px}
+ .game-selection-grid{grid-template-columns:1fr;gap:12px}
+ .featured-game-card{grid-column:auto;grid-template-columns:1fr}
+ .game-card-art{min-height:130px}
+ .featured-game-card .game-card-art{min-height:145px}
+ .game-card-copy{padding:15px}
+ .game-card-actions{display:grid;grid-template-columns:1fr 1fr}
+ .game-card-actions .game-card-link{grid-column:1/-1}
+}
+@media(min-width:641px) and (max-width:850px){
+ .game-selection-grid{gap:12px}
+ .game-card-copy{padding:14px}
+ .game-card-actions{display:grid;grid-template-columns:1fr}
+}
