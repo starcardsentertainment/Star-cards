@@ -325,7 +325,7 @@ export default function App(){
    if(!email.trim()){setOnlineError('Enter your account email address first.');return;}
    setOnlineError('');setOnlineBusy(true);
    try{
-     const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin});
+     const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:'https://star-cards.pages.dev'});
      if(error)throw error;
      setOnlineError('If an account exists for that email, a password-reset link has been sent. Check your inbox.');
    }catch(error){setOnlineError(error.message||'Could not send the password-reset email.');}
